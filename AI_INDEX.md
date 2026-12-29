@@ -15,7 +15,7 @@ Method credit: the counting on a mark is adapted from P. Domínguez García de V
 
 Assurance: AI-assisted; written proof, no computer used in it; AI-assisted adversarial review; no human specialist. Not peer reviewed; not formally verified. Details: [ASSURANCE.md](ASSURANCE.md).
 
-Version 0.1.0-candidate, doi:[10.5281/zenodo.25744030](https://doi.org/10.5281/zenodo.25744030) (all versions: doi:[10.5281/zenodo.25744029](https://doi.org/10.5281/zenodo.25744029)); repository
+Version 0.1.1-candidate (corrects the search record of 0.1.0-candidate; theorems, proofs and programs unchanged), doi:[10.5281/zenodo.25757019](https://doi.org/10.5281/zenodo.25757019) (all versions: doi:[10.5281/zenodo.25744029](https://doi.org/10.5281/zenodo.25744029)); repository
 https://github.com/ipitchford/random-network-unstable-rest-states; author: Anonymous (Evidence Press).
 
 Start with [README.md](README.md), then [ASSURANCE.md](ASSURANCE.md) and [CLAIMS.json](CLAIMS.json).

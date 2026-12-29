@@ -1,8 +1,8 @@
 {
  "schemaVersion": "1.0",
  "release": "random-network-unstable-rest-states",
- "version": "0.1.0-candidate",
- "doi": "10.5281/zenodo.25744030",
+ "version": "0.1.1-candidate",
+ "doi": "10.5281/zenodo.25757019",
  "conceptDoi": "10.5281/zenodo.25744029",
  "authors": [
   "Anonymous"

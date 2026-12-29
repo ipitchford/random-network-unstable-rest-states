@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "note": "Compiled at publication from Section 1.4 of the paper and the searches of December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; most hits were judged by title or abstract; Sompolinsky, Crisanti and Sommers (1988) was not consulted directly and is cited through later papers; other sources were read in the relevant parts and their proofs were not checked.",
+ "note": "Compiled from Section 1.4 of the paper and the searches of 29 December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; most hits were judged by title or abstract; Sompolinsky, Crisanti and Sommers (1988) was not read by the author, who cites it through later papers; a reviewer checked its model equation. Other sources were read in the relevant parts and their proofs were not checked. The searches of GitHub repositories at 07:39 UTC were made after the file of version 0.1.0-candidate had been compiled. How to read the entries under searches: \"query\" is the string as it was sent, \"corpus\" the one service that received it, \"filter\" a restriction sent with it, and \"timeUtc\" the start of the call. Each string was matched with a logged call that ran it. The entries are the queries that bear on the claim; look-ups of single papers and queries on side topics are left out. Long lists of results were looked at only in part, and of some web searches only the first results were kept. The entry closestPriorWork names the nearest work known to the author, whether or not one of the queries returned it. The field name sourcesReadInFull is fixed by the file format: no source in that list was read in full, and readWhat says what was read.",
  "contributionMap": [
   {
    "claim": "For g > 1 every rest state of the sampled network is unstable in at least eps N directions, with failure probability exp(-cN), and the starting points that converge to a rest state have measure zero",
@@ -9,13 +9,182 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "random neural network fixed points unstable proof",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "05:46",
+     "query": "rigorous proof random neural network Sompolinsky Crisanti Sommers g>1 all equilibria unstable number of stable fixed points Kac-Rice theorem 2026",
+     "corpus": "web search"
     },
     {
      "date": "2026-12-29",
-     "query": "equilibria random network Kac-Rice instability index",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "05:51",
+     "query": "descriptions.description:(\"random neural network\" AND \"Kac-Rice\")",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:51",
+     "query": "descriptions.description:(\"random recurrent\" AND \"fixed points\" AND theorem) AND created:[2026-01-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:54",
+     "query": "descriptions.description:(\"Sompolinsky\" AND equilibri*)",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:54",
+     "query": "descriptions.description:(\"random neural network\" AND \"unstable\") AND created:[2026-01-01 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:59",
+     "query": "random recurrent network stable equilibrium",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:59",
+     "query": "\"random recurrent\" unstable equilibria theorem",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "05:59",
+     "query": "Kac-Rice neural network fixed points",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:04",
+     "query": "fixed points random recurrent neural networks all unstable proof Kac-Rice \"x' = -x + J phi(x)\" number of equilibria with high probability no stable equilibria 2026 arXiv",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "rigorous theorem random neural network Sompolinsky Crisanti Sommers fixed points unstable \"with high probability\" chaotic phase g>1 probability theory 2025 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "\"random neural networks\" AND Kac-Rice",
+     "corpus": "DataCite",
+     "filter": "registered:[2025-06-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "\"random recurrent neural network\" AND equilibria AND unstable",
+     "corpus": "DataCite",
+     "filter": "registered:[2025-06-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "\"random network\" AND \"no stable equilibria\"",
+     "corpus": "DataCite",
+     "filter": "registered:[2025-06-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "random neural network equilibria unstable",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>2026-06-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "Kac-Rice random neural network",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>2026-06-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:09",
+     "query": "2026 preprint proof \"random neural network\" \"every equilibrium\" OR \"all equilibria\" OR \"all fixed points\" unstable with probability tending to one theorem Zenodo OR arXiv OR GitHub sigmoid Gaussian couplings",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "rigorous proof chaos random neural network Sompolinsky Crisanti Sommers theorem",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "all equilibria unstable random neural network probability theorem",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "non-gradient random vector field no stable equilibria high probability",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "\"random neural network\" AND (unstable OR instability)",
+     "corpus": "DataCite",
+     "filter": "registered:[2026-11-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "\"random recurrent\" AND (equilibria OR \"fixed points\" OR \"periodic orbits\" OR cycles)",
+     "corpus": "DataCite",
+     "filter": "registered:[2026-11-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "\"random neural network\" unstable equilibria",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>=2026-10-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "\"random recurrent\" fixed points unstable",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>=2026-10-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:05",
+     "query": "proof every equilibrium of random neural network unstable supercritical gain Gaussian couplings theorem December 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:05",
+     "query": "\"random recurrent\" unstable equilibria created:>=2026-12-20",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:39",
+     "query": "titles.title:((Sompolinsky OR \"chaotic neural\" OR \"random recurrent\" OR \"random neural\")) AND created:[2026-12-15 TO *]",
+     "corpus": "DataCite"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:39",
+     "query": "random neural network fixed points unstable proof",
+     "corpus": "GitHub repositories",
+     "filter": "updated >=2026-12-20"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:39",
+     "query": "Sompolinsky equilibria unstable",
+     "corpus": "GitHub repositories",
+     "filter": "updated >=2026-12-20"
     }
    ],
    "closestPriorWork": "Stubenrauch, Keup, Kurth, Helias and van Meegen (2025): the same conclusion for tanh by methods of theoretical physics. Dominguez Garcia de Viedma (2026): a proof of the corresponding statement for uninvadable equilibria of Gaussian Lotka-Volterra systems. Garcia (2017): rates by index for Gaussian fields on a sphere.",
@@ -28,13 +197,73 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "random neural network periodic orbits unstable",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "05:56",
+     "query": "proof periodic orbits unstable random recurrent neural network large N odd activation no stable fixed point or limit cycle, transition to chaos theorem Cessac discrete time",
+     "corpus": "web search"
     },
     {
      "date": "2026-12-29",
-     "query": "number of cycles random recurrent map Kac-Rice",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "05:59",
+     "query": "random network limit cycles unstable proof",
+     "corpus": "GitHub issues and pull requests"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "number of periodic orbits limit cycles discrete-time random neural network x(t+1)=J phi(x(t)) Kac-Rice count cycles unstable asymmetric couplings tanh",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "\"periodic orbits\" AND \"random neural network\"",
+     "corpus": "DataCite",
+     "filter": "registered:[2025-06-01 TO 2026-12-31]"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "random recurrent network periodic orbits unstable",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>2026-06-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "number of periodic orbits random neural network map Kac-Rice",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "stable limit cycles absent random recurrent network discrete time periodic points",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "\"periodic orbits\" random neural network",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>=2026-10-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:05",
+     "query": "periodic orbits short cycles random recurrent network discrete-time Gaussian weights all unstable rigorous Kac-Rice 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:06",
+     "query": "Gaussian recurrent \"random neural networks\" \"unstable directions\" equilibria periodic orbits Kac Rice tanh fixed points arxiv",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:39",
+     "query": "random recurrent network cycles unstable",
+     "corpus": "GitHub repositories",
+     "filter": "updated >=2026-12-20"
     }
    ],
    "closestPriorWork": "Ipsen and Forrester (2018): the mean number of periodic orbits of homogeneous random maps listed as an open question. Chatziafratis, Panageas, Sanford and Stavroulakis (2022): existence of a point of period three for certain random maps of an interval.",
@@ -47,8 +276,28 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "cell-type-specific connectivity random network fixed points proof",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "06:10",
+     "query": "random recurrent neural network cell types block variance number of equilibria fixed points",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:10",
+     "query": "multiple cell types heterogeneous random network transition to chaos",
+     "corpus": "OpenAlex"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:11",
+     "query": "Aljadeff Stern Sharpee \"Transition to chaos in random networks with cell-type-specific connectivity\" block-structured network equilibria unstable; number of fixed points block-structured random neural network complexity",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:01",
+     "query": "(\"cell types\" OR \"block variance\") AND \"random\" AND (equilibria OR chaos)",
+     "corpus": "DataCite",
+     "filter": "registered:[2026-11-01 TO 2026-12-31]"
     }
    ],
    "closestPriorWork": "Aljadeff, Stern and Sharpee (2015): mean-field prediction, with all gains positive, that the state zero loses stability at this threshold in the flow.",
@@ -61,8 +310,9 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "fixed point geometry chaotic neural networks",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "06:04",
+     "query": "Stubenrauch Keup Kurth Helias Meegen fixed point geometry in chaotic neural networks arXiv Kac-Rice",
+     "corpus": "web search"
     }
    ],
    "closestPriorWork": "Wainrib and Touboul (2013); Stubenrauch and co-authors (2025); Takeuchi, Takahashi and Kabashima (2026), a growth rate that is not positive for stable rest states (tanh, g = 3); Yang, La Camera and Mongillo (2026) for a related network. Not new.",
@@ -75,8 +325,22 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "Lotka-Volterra uninvadable equilibria phase transition",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "05:46",
+     "query": "random Lotka-Volterra system large number of species no stable equilibrium above threshold sqrt(2) rigorous proof Kac-Rice nonreciprocal interactions",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "06:06",
+     "query": "Lotka-Volterra uninvadable equilibria unstable",
+     "corpus": "GitHub issues and pull requests",
+     "filter": "created:>2026-06-01"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:05",
+     "query": "\"Lotka-Volterra\" uninvadable created:>=2026-12-01",
+     "corpus": "GitHub issues and pull requests"
     }
    ],
    "closestPriorWork": "Dominguez Garcia de Viedma (2026), doi:10.5281/zenodo.25481566, from which it is adapted.",
@@ -89,12 +353,40 @@
    "searches": [
     {
      "date": "2026-12-29",
-     "query": "conditioning random matrix on orbit cycle determinant",
-     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+     "timeUtc": "06:06",
+     "query": "number of periodic orbits limit cycles discrete-time random neural network x(t+1)=J phi(x(t)) Kac-Rice count cycles unstable asymmetric couplings tanh",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:05",
+     "query": "periodic orbits short cycles random recurrent network discrete-time Gaussian weights all unstable rigorous Kac-Rice 2026",
+     "corpus": "web search"
+    },
+    {
+     "date": "2026-12-29",
+     "timeUtc": "07:06",
+     "query": "Gaussian recurrent \"random neural networks\" \"unstable directions\" equilibria periodic orbits Kac Rice tanh fixed points arxiv",
+     "corpus": "web search"
     }
    ],
-   "closestPriorWork": "No counterpart in the work on Lotka-Volterra systems; no other counterpart was found.",
+   "closestPriorWork": "No counterpart in the work on Lotka-Volterra systems. No search was made for these steps alone; the queries listed concern cycles in general, and no counterpart was noticed in their results.",
    "verdict": "new-in-bounded-search"
+  }
+ ],
+ "correctionOfPreviousVersion": "Version 0.1.0-candidate (doi:10.5281/zenodo.25744030) contains an incorrect search record. Its file RESEARCH_GATES.json lists eight phrases as search queries, dates them 29 December 2026 and names every service against each of them. Seven of the eight were not sent to any service. The eighth was sent only to the repository search of GitHub, after the file had been compiled. The phrases describe topics. The comparison with earlier work rested on other searches made on the same day. In this version the file lists as queries only strings that were matched with a logged call that ran them, each with its date, its time and the one service it was sent to. Other searches are described by topic and service, without wording. The result stated beside each search was compared with the logged output. The list named sourcesReadInFull also contains sources read only in part, and the file now says so. Three other statements were corrected or completed. The second reader of the paper had advised against release until some changes of wording were made, and this was not said. OpenAlex was among the services searched. The paper of Sompolinsky, Crisanti and Sommers (1988) was not read by the author, but a reviewer checked its model equation. The theorems, the proofs and the programs are unchanged. Every file in package/ is identical to version 0.1.0-candidate, and the text of the paper differs only in the version and the DOI.",
+ "searchesWithoutRecordedWording": [
+  {
+   "date": "2026-12-29",
+   "service": "arXiv listings",
+   "topic": "recent listings in the categories of the subject, read at 06:06, 07:00 and 07:05 UTC",
+   "wording": "none; listings were read and no query was sent"
+  },
+  {
+   "date": "2026-12-29",
+   "service": "OpenAlex",
+   "topic": "papers citing the main sources, fetched at 05:51 and 06:06 UTC",
+   "wording": "none; lists of citing papers"
   }
  ],
  "sourcesReadInFull": [
@@ -152,7 +444,7 @@
   {
    "limitation": "Cycles whose period grows with N are not treated.",
    "closingQuestion": "Can a long cycle be stable?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -162,7 +454,7 @@
   {
    "limitation": "Periodic solutions of the flow are not treated.",
    "closingQuestion": "Can the continuous-time network have a stable rhythm?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -172,7 +464,7 @@
   {
    "limitation": "Chaos is not proved.",
    "closingQuestion": "Is the largest Lyapunov exponent of a typical trajectory positive?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -182,7 +474,7 @@
   {
    "limitation": "Weights are independent and Gaussian.",
    "closingQuestion": "For which other weights do the statements hold?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -192,7 +484,7 @@
   {
    "limitation": "Theorem B assumes a real analytic response.",
    "closingQuestion": "Is analyticity needed?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",
@@ -202,7 +494,7 @@
   {
    "limitation": "The constants are not computed.",
    "closingQuestion": "From which size N do the statements hold?",
-   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; no separate search was made",
    "estimatedCost": "new research",
    "cheap": false,
    "decision": "OPEN",

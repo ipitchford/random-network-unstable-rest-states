@@ -1,7 +1,7 @@
 # With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable
 
-Release name: `random-network-unstable-rest-states` · version 0.1.0-candidate · author: Anonymous (Evidence Press) ·
-doi:[10.5281/zenodo.25744030](https://doi.org/10.5281/zenodo.25744030) (all versions: doi:[10.5281/zenodo.25744029](https://doi.org/10.5281/zenodo.25744029)) · unrefereed: **not peer reviewed**.
+Release name: `random-network-unstable-rest-states` · version 0.1.1-candidate · author: Anonymous (Evidence Press) ·
+doi:[10.5281/zenodo.25757019](https://doi.org/10.5281/zenodo.25757019) (all versions: doi:[10.5281/zenodo.25744029](https://doi.org/10.5281/zenodo.25744029)) · unrefereed: **not peer reviewed**.
 
 Can a big, randomly wired network of cells ever come to rest, or fall into a short repeating rhythm? If the connections are strong enough, almost never. This paper proves it for the standard model with
 independent centred Gaussian weights,
@@ -49,6 +49,14 @@ python3 -m venv ../env
 This runs both programs in the new folder `../network-run`, takes less than a minute, compares the two tables and `threecycle.txt` with the recorded ones and must end with `threecycle.txt agrees` and exit status 0.
 To check the files, run `shasum -a 256 -c SHA256SUMS` in the top folder.
 
+## Change since version 0.1.0-candidate
+
+Version 0.1.0-candidate (doi:10.5281/zenodo.25744030) contains an incorrect search record. Its file RESEARCH_GATES.json lists eight phrases as search queries, dates them 29 December 2026 and names every service against each of them. Seven of the eight were not sent to any service. The eighth was sent only to the repository search of GitHub, after the file had been compiled. The phrases describe topics. The comparison with earlier work rested on other searches made on the same day.
+
+In this version the file lists as queries only strings that were matched with a logged call that ran them, each with its date, its time and the one service it was sent to. Other searches are described by topic and service, without wording. The result stated beside each search was compared with the logged output. The list named sourcesReadInFull also contains sources read only in part, and the file now says so. Three other statements were corrected or completed. The second reader of the paper had advised against release until some changes of wording were made, and this was not said. OpenAlex was among the services searched. The paper of Sompolinsky, Crisanti and Sommers (1988) was not read by the author, but a reviewer checked its model equation.
+
+The theorems, the proofs and the programs are unchanged. Every file in package/ is identical to version 0.1.0-candidate, and the text of the paper differs only in the version and the DOI.
+
 ## Contents
 
 | Path | What it is |
@@ -74,5 +82,5 @@ licences (`licences/FONTS.txt`). Cited works keep their own rights.
 
 ## Citation
 
-Anonymous (2026). *With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable.* Evidence Press, version 0.1.0-candidate (unrefereed). Zenodo. doi:[10.5281/zenodo.25744030](https://doi.org/10.5281/zenodo.25744030).
+Anonymous (2026). *With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable.* Evidence Press, version 0.1.1-candidate (unrefereed). Zenodo. doi:[10.5281/zenodo.25757019](https://doi.org/10.5281/zenodo.25757019).
 Repository: https://github.com/ipitchford/random-network-unstable-rest-states. Page: https://evidencepress.org/releases/random-network-unstable-rest-states/.
