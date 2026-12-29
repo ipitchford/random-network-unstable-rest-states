@@ -1,0 +1,228 @@
+{
+ "schemaVersion": "1.0",
+ "note": "Compiled at publication from Section 1.4 of the paper and the searches of December 2026. The comparison rests on searches of limited scope; it is not a proof of novelty. Limits: zbMATH and MathSciNet were not searched; most hits were judged by title or abstract; Sompolinsky, Crisanti and Sommers (1988) was not consulted directly and is cited through later papers; other sources were read in the relevant parts and their proofs were not checked.",
+ "contributionMap": [
+  {
+   "claim": "For g > 1 every rest state of the sampled network is unstable in at least eps N directions, with failure probability exp(-cN), and the starting points that converge to a rest state have measure zero",
+   "unit": "statement",
+   "paperLocation": "Theorem A",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "random neural network fixed points unstable proof",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    },
+    {
+     "date": "2026-12-29",
+     "query": "equilibria random network Kac-Rice instability index",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Stubenrauch, Keup, Kurth, Helias and van Meegen (2025): the same conclusion for tanh by methods of theoretical physics. Dominguez Garcia de Viedma (2026): a proof of the corresponding statement for uninvadable equilibria of Gaussian Lotka-Volterra systems. Garcia (2017): rates by index for Gaussian fields on a sphere.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "For g > 1 every cycle of period at most K of the discrete-time network is unstable in at least eps N directions, and the starting points that converge to one have measure zero",
+   "unit": "statement",
+   "paperLocation": "Theorem B",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "random neural network periodic orbits unstable",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    },
+    {
+     "date": "2026-12-29",
+     "query": "number of cycles random recurrent map Kac-Rice",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Ipsen and Forrester (2018): the mean number of periodic orbits of homogeneous random maps listed as an open question. Chatziafratis, Panageas, Sanford and Stavroulakis (2022): existence of a point of period three for certain random maps of an interval.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Both statements for finitely many cell types when the spectral radius of the variance matrix exceeds one, without irreducibility",
+   "unit": "statement",
+   "paperLocation": "Theorem C",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "cell-type-specific connectivity random network fixed points proof",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Aljadeff, Stern and Sharpee (2015): mean-field prediction, with all gains positive, that the state zero loses stability at this threshold in the flow.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Prediction that all rest states are unstable above the threshold",
+   "unit": "object",
+   "paperLocation": "Section 1.4",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "fixed point geometry chaotic neural networks",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Wainrib and Touboul (2013); Stubenrauch and co-authors (2025); Takeuchi, Takahashi and Kabashima (2026), a growth rate that is not positive for stable rest states (tanh, g = 3); Yang, La Camera and Mongillo (2026) for a related network. Not new.",
+   "verdict": "known-cited"
+  },
+  {
+   "claim": "Method: counting on a mark, harmonic continuation of a logarithmic potential, a determinant deficit at a second shift, cones for convergent trajectories",
+   "unit": "method",
+   "paperLocation": "Sections 1.4, 2 and 3",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "Lotka-Volterra uninvadable equilibria phase transition",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "Dominguez Garcia de Viedma (2026), doi:10.5281/zenodo.25481566, from which it is adapted.",
+   "verdict": "known-cited"
+  },
+  {
+   "claim": "Method: weights that occur at every step of a cycle, exclusion of nearly dependent phases at all depths, induction along a reducible graph of types",
+   "unit": "method",
+   "paperLocation": "Sections 4 to 6",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "conditioning random matrix on orbit cycle determinant",
+     "corpus": "arXiv listings of December 2026 in ten categories and November 2026 in the main ones, DataCite, GitHub repositories, issues and pull requests, and web searches; last searches 29 December 2026"
+    }
+   ],
+   "closestPriorWork": "No counterpart in the work on Lotka-Volterra systems; no other counterpart was found.",
+   "verdict": "new-in-bounded-search"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "P. Dominguez Garcia de Viedma, A phase transition for uninvadable equilibria in Gaussian Lotka-Volterra systems, Zenodo (2026)",
+   "usedFor": "the method of counting and its attribution",
+   "readWhat": "the method, Lemma 9.1 and Section 9.3 (version 1.0); Section 8 and most of the supplement not in full",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.25481566"
+  },
+  {
+   "citation": "J. Stubenrauch, C. Keup, A. C. Kurth, M. Helias, A. van Meegen, Fixed point geometry in chaotic neural networks, Phys. Rev. Research 7 (2025)",
+   "usedFor": "earlier prediction of instability",
+   "readWhat": "the relevant parts",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevResearch.7.023203"
+  },
+  {
+   "citation": "S. Takeuchi, T. Takahashi, Y. Kabashima, Counting fixed points in partially symmetric randomly coupled dynamics, arXiv:2612.36818 (2026)",
+   "usedFor": "growth rates for correlated weights",
+   "readWhat": "main text and the prose of the supplement",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://arxiv.org/abs/2612.36818"
+  },
+  {
+   "citation": "G. Wainrib, J. Touboul, Topological and dynamical complexity of random neural networks, Phys. Rev. Lett. 110 (2013)",
+   "usedFor": "mean number of rest states near the transition",
+   "readWhat": "the relevant parts",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://doi.org/10.1103/PhysRevLett.110.118101"
+  },
+  {
+   "citation": "X. Garcia, On the number of equilibria with a given number of unstable directions, arXiv:1709.04021 (2017)",
+   "usedFor": "comparison with random fields on a sphere",
+   "readWhat": "the statements, Theorem 1.1",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://arxiv.org/abs/1709.04021"
+  },
+  {
+   "citation": "J. R. Ipsen, P. J. Forrester, Kac-Rice fixed point analysis for single- and multi-layered complex systems, J. Phys. A 51 (2018)",
+   "usedFor": "open question on periodic orbits",
+   "readWhat": "the relevant parts",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://doi.org/10.1088/1751-8121/aae76d"
+  },
+  {
+   "citation": "V. Chatziafratis, I. Panageas, C. Sanford, S. A. Stavroulakis, On scrambling phenomena for randomly initialized recurrent networks, NeurIPS (2022)",
+   "usedFor": "existence of cycles of random maps",
+   "readWhat": "abstract and theorem statements",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://arxiv.org/abs/2210.05212"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Cycles whose period grows with N are not treated.",
+   "closingQuestion": "Can a long cycle be stable?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The constants depend on the period, and the count is made for a fixed number of phases.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Periodic solutions of the flow are not treated.",
+   "closingQuestion": "Can the continuous-time network have a stable rhythm?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "A periodic solution is not described by finitely many states, so the counting formula does not apply as it stands.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Chaos is not proved.",
+   "closingQuestion": "Is the largest Lyapunov exponent of a typical trajectory positive?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Instability of rest states and short cycles does not describe a typical trajectory.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Weights are independent and Gaussian.",
+   "closingQuestion": "For which other weights do the statements hold?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The proof uses the exact density of J phi(x); equality of variances alone is not enough.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Theorem B assumes a real analytic response.",
+   "closingQuestion": "Is analyticity needed?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "It is used to bound the probability of near dependence between phases.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "The constants are not computed.",
+   "closingQuestion": "From which size N do the statements hold?",
+   "triedOrSearched": "Sections 1.3 and 7 of the paper; the searches listed above",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "The proof is not quantitative, and it gives no bounds that are uniform near the threshold.",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "Evidence Press (AI-assisted)",
+  "date": "2026-12-29",
+  "proposals": [
+   "short cycles of the discrete-time network",
+   "finitely many cell types",
+   "basins of measure zero",
+   "long cycles",
+   "periodic solutions of the flow"
+  ],
+  "actions": [
+   "the first three were carried out and are parts of the theorems",
+   "the others are not pursued in this release"
+  ]
+ }
+}

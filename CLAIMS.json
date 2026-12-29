@@ -1,0 +1,66 @@
+{
+ "schemaVersion": "1.0",
+ "release": "random-network-unstable-rest-states",
+ "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25744030",
+ "conceptDoi": "10.5281/zenodo.25744029",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed candidate; AI-assisted; written mathematical proof, no part of which uses a computer; not peer reviewed; not formally verified",
+ "setting": "F(x) = J phi(x) on R^N, phi applied coordinatewise, J with independent N(0, g^2/N) entries, diagonal included. Flow x' = -x + F(x) and map x_{t+1} = F(x_t). phi is odd, bounded, nondecreasing and C^1, with bounded derivative and phi'(0) = 1. Every statement is for all large N, outside an event of probability at most exp(-cN), and for all solutions of the sampled network at once. Eigenvalues are counted with algebraic multiplicity.",
+ "claims": [
+  {
+   "id": "theorem-A-rest-states",
+   "paperLocation": "Theorem A",
+   "statement": "Let |phi'(s)-1| <= C|s|^alpha for |s| <= 1 with some alpha > 0, and g > 1. There are c, eps > 0 such that for all large N, on one event of probability at least 1 - exp(-cN): every x with F(x) = x, zero included, has at least eps N eigenvalues of DF(x) with real part above 1 + eps; and the initial points whose solution of the flow converges to a rest state form a set of Lebesgue measure zero.",
+   "evidence": "written proof, Sections 2 and 3"
+  },
+  {
+   "id": "theorem-B-short-cycles",
+   "paperLocation": "Theorem B",
+   "statement": "Let phi in addition be real analytic with a locally Hoelder derivative of at most polynomial growth, g > 1 and K >= 1 fixed. There are c, eps > 0, depending on K, such that for all large N, on one event of probability at least 1 - exp(-cN): for every k <= K every x with F^k(x) = x has at least eps N eigenvalues of DF^k(x) of modulus above 1 + eps; and the initial points whose orbit under the map converges to a cycle of period at most K form a set of Lebesgue measure zero.",
+   "evidence": "written proof, Sections 2, 4 and 5"
+  },
+  {
+   "id": "theorem-C-cell-types",
+   "paperLocation": "Theorem C",
+   "statement": "For finitely many cell types with limiting fractions p_a > 0 and weights of variance g_ab^2/N, g_ab >= 0, let the matrix S_ab = g_ab^2 p_b have spectral radius above one. Under the hypotheses on phi of Theorem B the conclusions of Theorem A, and for each fixed K those of Theorem B, hold. No irreducibility is needed and J may be singular.",
+   "evidence": "written proof, Section 6"
+  },
+  {
+   "id": "proposition-attracting-three-cycle",
+   "paperLocation": "Proposition 7.1",
+   "statement": "For phi = tanh and N divisible by three there is an open set of invertible matrices J for which the map has an attracting cycle of period three. So Theorem B does not hold for every matrix.",
+   "evidence": "written proof"
+  }
+ ],
+ "illustrationsNotProofs": [
+  "Section 8 and its table, the output in package/, and the picture on the web page: ordinary floating-point computation at 60 to 800 units. Two of the sixty conditioned samples were linearly stable for the flow, and unstable for the map."
+ ],
+ "notClaimed": [
+  "Chaos, a positive Lyapunov exponent, or a description of the attractor.",
+  "Anything about cycles whose period grows with N.",
+  "Anything about periodic solutions of the continuous-time network.",
+  "Convergence to rest, or anything else about the dynamics, at or below the threshold.",
+  "Anything about real brains, trained networks, or networks with input.",
+  "Weights that are dependent or not Gaussian, beyond the remarks in Section 7.",
+  "That the instability of the rest states is a new prediction; it had been concluded by methods of theoretical physics.",
+  "Values of c and eps, or a size N from which the statements hold.",
+  "Absolute priority. The paper says which statements it knows of no earlier proof or statement of; the searches had a limited scope.",
+  "Formal verification."
+ ],
+ "dependencies": [
+  {
+   "work": "P. Dominguez Garcia de Viedma, doi:10.5281/zenodo.25481566",
+   "use": "the method of counting on a mark is adapted from this work; the arguments are written out in the paper"
+  }
+ ],
+ "verification": {
+  "command": "python3 -I -B package/run.py NEW_DIRECTORY",
+  "expectedFinalLine": "threecycle.txt agrees",
+  "expectedExitStatus": 0,
+  "approximateTime": "less than a minute",
+  "boundary": "The programs repeat the numerical illustration. No program checks any step of the proof."
+ }
+}

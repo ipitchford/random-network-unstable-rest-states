@@ -1,0 +1,108 @@
+\section{Introduction}
+
+\subsection{The question}
+Take a large number of units, connect every pair at random, and let the activity run with no outside input. Why does a strongly coupled circuit of this kind keep going, instead of settling down?
+
+One possible answer is that it has nowhere to settle. The network may have a great many states of rest, but if each of them is unstable, then almost no starting state leads to any of them. This paper proves that this is what happens in a standard model, for all but an exponentially small fraction of large networks, as soon as the connections are strong enough for the silent state to be unstable. If the units are updated together in discrete time steps, there is a second way to settle: the activity could lock onto a short pattern that repeats for ever. We prove that this too happens only for a set of starting states of volume zero, for patterns of any fixed length. Repeating patterns in continuous time are not covered.
+
+The continuous-time model below was proposed by Sompolinsky, Crisanti and Sommers \cite{SCS}; we also treat its discrete-time counterpart. Let $\phi:\R\to\R$ be an odd, bounded, increasing function with $\phi'(0)=1$, such as $\tanh$, applied to vectors coordinate by coordinate. Let $J$ be an $N\times N$ matrix with independent $N(0,g^2/N)$ entries, and put
+\[
+ F(x)=J\phi(x),\qquad x\in\R^N .
+\]
+We study the flow and the map
+\begin{equation}\label{model}
+ \dot x=-x+F(x),\qquad\qquad x_{t+1}=F(x_t).
+\end{equation}
+The matrix is drawn once and then kept fixed. Its diagonal is random like the other entries; some versions of the model set it to zero. The \emph{gain} $g$ is the only parameter. The state $x=0$ is always a rest state. With probability tending to one as $N$ grows, it is stable when $g<1$ and unstable when $g>1$. For $\phi=\tanh$ and similar functions, calculations by the methods of theoretical physics give an exponentially large mean number of other rest states when $g>1$ \cite{WainribTouboul,Stubenrauch}. A \emph{rest state} (equilibrium) solves $F(x)=x$ in both models. It is unstable for the flow if $DF(x)$ has an eigenvalue of real part greater than one, and unstable for the map if $DF(x)$ has an eigenvalue of modulus greater than one.
+
+\subsection{Results}
+Throughout, eigenvalues are counted with algebraic multiplicity, and $\phi$ satisfies
+\begin{equation}\label{A0}
+ \phi\ \text{is odd, bounded, nondecreasing and } C^1,\quad \sup|\phi'|<\infty,\quad \phi'(0)=1 .
+\end{equation}
+
+\begin{theorem}[Rest states]\label{thmA}
+Assume \eqref{A0} and $|\phi'(s)-1|\le C|s|^\alpha$ for $|s|\le1$, with some $\alpha>0$. Let $g>1$. There are $c,\eps>0$, depending on $\phi$ and $g$, such that for all large $N$ the following two statements hold together on one event of probability at least $1-e^{-cN}$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Every rest state $x$, including $x=0$, has at least $\eps N$ eigenvalues of $DF(x)$ with real part greater than $1+\eps$.
+\item The set of initial points $x(0)$ for which the solution of $\dot x=-x+F(x)$ converges to a rest state has Lebesgue measure zero.
+\end{enumerate}
+\end{theorem}
+
+For cycles more regularity is assumed:
+\begin{equation}\label{A1}
+\begin{gathered}
+ \phi\ \text{satisfies \eqref{A0} and is real analytic on }\R,\\
+ |\phi'(s)-\phi'(t)|\le C(1+|s|+|t|)^{C}|s-t|^\alpha\quad(|s-t|\le1)\quad\text{for some }C,\alpha>0 .
+\end{gathered}
+\end{equation}
+The second line holds if $\phi''$ is bounded. Both $\tanh s$ and $\operatorname{erf}(\sqrt\pi\,s/2)$ satisfy \eqref{A1}. A nondecreasing, nonconstant analytic function is strictly increasing. By a \emph{cycle of period at most $K$} we mean the orbit under the map $F$ of a point $x$ with $F^k(x)=x$ for some $1\le k\le K$; rest states are included. The successive states $x,F(x),\dots,F^{k-1}(x)$ are called its \emph{phases}.
+
+\begin{theorem}[Short cycles in discrete time]\label{thmB}
+Assume \eqref{A1}. Let $g>1$ and let $K\ge1$ be an integer. There are $c,\eps>0$, depending on $\phi$, $g$ and $K$, such that for all large $N$ the following two statements hold together on one event of probability at least $1-e^{-cN}$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For every $1\le k\le K$, every $x$ with $F^k(x)=x$ has at least $\eps N$ eigenvalues of $DF^k(x)$ of modulus greater than $1+\eps$.
+\item The set of initial points $x_0$ whose orbit $x_{t+1}=F(x_t)$ converges to a cycle of period at most $K$ has Lebesgue measure zero.
+\end{enumerate}
+\end{theorem}
+
+For the third result the units are divided into finitely many \emph{types}. There are $n_a$ units of type $a$, with $n_a/N\to p_a>0$ and $\sum_ap_a=1$, and
+\begin{equation}\label{typesmodel}
+ J_{ij}=\frac{g_{ab}}{\sqrt N}\,G_{ij}\quad(i\text{ of type }a,\ j\text{ of type }b),\qquad G_{ij}\ \text{independent } N(0,1).
+\end{equation}
+The gains $g_{ab}\ge0$ are fixed, and any of them may be zero. Put
+\[
+ S_{ab}=g_{ab}^2\,p_b,\qquad R=\rho(S),
+\]
+where $\rho$ is the spectral radius. With one type $R=g^2$. For the flow, that $x=0$ loses stability at $R=1$ is a mean-field prediction of Aljadeff, Stern and Sharpee \cite{Aljadeff}, who take all gains to be positive.
+
+\begin{theorem}[Cell types]\label{thmC}
+Assume \eqref{A1}, let the type data be fixed, and let $R>1$. Then the conclusions of Theorem~\ref{thmA}, and for each fixed $K$ those of Theorem~\ref{thmB}, hold for $F(x)=J\phi(x)$ with $J$ as in \eqref{typesmodel}. The constants depend on $\phi$, on $(p_a)$, $(g_{ab})$ and the rate at which $n_a/N\to p_a$, and on $K$. No irreducibility of the pattern $\{g_{ab}>0\}$ is needed, and $J$ may be singular.
+\end{theorem}
+
+\begin{remark}
+(a) If the starting point has a density and is independent of $J$, the theorems say that with probability at least $1-e^{-cN}$ over the network the trajectory almost surely approaches no rest state and, for the map, no cycle of period at most $K$.
+
+(b) In Theorem~\ref{thmA}(ii) more is true: the exceptional set has Hausdorff dimension at most $N-\eps N$ (Remark~\ref{dimension}). The argument follows Dom\'inguez Garc\'ia de Viedma \cite[\S9.3]{LV}, who proved the corresponding bound for Lotka--Volterra systems.
+
+(c) The proofs for one type apply to \emph{nonzero} rest states and cycles whenever $0<g\ne1$. For $g<1$ this says nothing about $x=0$, and it does not describe the dynamics: for every $g>0$ and $N$ there are, with positive probability, networks with $\phi=\tanh$ and a stable nonzero rest state. For $g<1$ and $\tanh$ no nonzero solutions are expected when $N$ is large, but \eqref{A0} allows functions that are steeper away from zero.
+
+(d) The probability refers to the matrix. The statements are uniform over all solutions of the sampled network, not over a typical one. No statement holds for every matrix: Proposition~\ref{threecycle} gives an open set of specially chosen invertible matrices whose map, with $\phi=\tanh$, has an attracting cycle of period three.
+\end{remark}
+
+\subsection{What is not shown}
+Failure to settle on a rest state or a short cycle is weaker than chaos. The theorems give no positive Lyapunov exponent and do not describe the attractor. Unstable rest states need not determine it either: in a related chaotic model Fournier, Pacco, Ros and Urbani \cite{Fournier} find, by methods of theoretical physics, that properties of the attractor cannot be inferred from those of the equilibria, all of which are unstable in the chaotic phase. The following questions remain open here.
+\begin{itemize}[nosep]
+\item \emph{Long cycles.} The period bound $K$ is fixed before $N\to\infty$. A stable cycle whose period grows with $N$ is not excluded.
+\item \emph{Rhythms in continuous time.} For the flow only rest states are treated. A stable periodic solution of $\dot x=-x+F(x)$ is not excluded.
+\item \emph{Networks with input.} The networks are autonomous. A strong constant input can create a stable rest state (Section~\ref{sec:remarks}).
+\item \emph{Other weights.} The weights are Gaussian and independent. Equality of variances alone would not suffice: a sparse network with the same variances can fail to have the property (Section~\ref{sec:remarks}).
+\item \emph{Uniformity.} The constants $c$ and $\eps$ are not computed, and the proof gives no bounds for them that are uniform as $g\downarrow1$.
+\end{itemize}
+
+\subsection{Earlier work and credit}
+\emph{The model.} The continuous-time network in \eqref{model}, and the transition from rest to chaos at $g=1$, are attributed to Sompolinsky, Crisanti and Sommers \cite{SCS} in the later literature \cite{Aljadeff,Stubenrauch}. Wainrib and Touboul \cite{WainribTouboul} estimated the growth of the mean number of rest states near the transition (the rate was later revised in \cite{Stubenrauch}) and related it to the Lyapunov exponent; they already describe most of these states as saddles.
+
+\emph{The statement for rest states.} Stubenrauch, Keup, Kurth, Helias and van Meegen \cite{Stubenrauch} determined, by methods of theoretical physics, the distribution of the rest states for $\phi=\tanh$. They predict that the spectrum of $JD$, $D=\diag\phi'(x)$, at a rest state $x$ fills a disk of radius $g(\int\phi'^2d\mu_*)^{1/2}$, where $\mu_*$ is the law of the coordinates at a typical rest state, and they conclude that for large $N$ all rest states are unstable in the chaotic phase. The law $\mu_*$ includes the weight of the determinant in the counting formula and is not Gaussian. The heuristic radius $\sqrt r=g(\E\phi'(X)^2)^{1/2}$ used below has the same form, but with a Gaussian variable $X$, and we do not claim that the two radii agree. The simpler law suffices here, because we count only rest states with few unstable directions, and for these the determinant contributes little. Takeuchi, Takahashi and Kabashima \cite{Takeuchi} use replicas for weights with $J_{ii}=0$ and a correlation $\tau$ between $J_{ij}$ and $J_{ji}$, assuming among other things that the normalised log-determinant is self-averaging. For $\tanh$ and $g=3$ they predict that the exponential growth rate of the mean number of stable rest states is nonpositive at $\tau=0$ and turns positive near $\tau=0.455$. For $-1<\tau<0$ they give a conditional upper bound, which is zero. This suggests that the independence of the weights is more than a technical convenience. Yang, La Camera and Mongillo \cite{Yang} find, by non-rigorous methods, that all equilibria of a related network, with threshold-linear units, connections dominated by inhibition and an external drive, are saddles above its transition. Theorem~\ref{thmA} is therefore not a new prediction. It adds a proof, for every rest state of the sampled network at once, with an exponentially small failure probability and a general sigmoid. The point that needs proof is that no exceptional rest state escapes the typical behaviour.
+
+\emph{The method.} The overall strategy for rest states is that of Dom\'inguez Garc\'ia de Viedma \cite{LV}, who proved the corresponding statement for the uninvadable equilibria of a Gaussian Lotka--Volterra system. The following ideas come from that work: placing the mark ``few unstable directions'' inside the absolute determinant of the counting formula; bounding that determinant on the marked event by harmonic continuation of a logarithmic potential from large spectral shifts; showing that the mark forces the determinant at a second, shifted point to fall exponentially short of its typical size \cite[Lemma 9.1]{LV}; eliminating a Gaussian minor to prove the counting formula; and the treatment of convergent trajectories by expanding cones, centre directions included \cite[\S9.3]{LV}. The Jacobian here is different, and three steps are done differently: the strict variance inequality \eqref{poincare} replaces the study of an explicit rate, solutions near zero need a separate count, and the lower bound for the shifted determinant is proved through row variances and resampling of rows.
+
+\emph{Other rigorous results on random systems.} Garcia \cite[Theorem 1.1]{Garcia} computed the exponential rate of the mean number of equilibria with a fixed number of unstable directions for non-gradient Gaussian vector fields on a sphere; where that rate is negative such equilibria are absent with high probability. The absence of stable equilibria in a high-dimensional random system is therefore not new as a phenomenon. Kivimae \cite[Theorem 1.3 of the arXiv version]{Kivimae} proved, in a range of parameters, that the exponential growth rate of the number of equilibria is deterministic for a related family of spherical models. Fyodorov and Khoruzhenko \cite{FK} computed the mean number of equilibria of a system driven by a homogeneous Gaussian field, and Ben Arous, Fyodorov and Khoruzhenko \cite{BAFK} computed mean numbers by stability and found a regime of ``absolute instability''; their argument uses a large-deviation estimate, left as a conjecture, and a continuity assumption. These fields are homogeneous, or isotropic on a sphere. The network field $J\phi(x)$ is not, and its derivative is tied to its value.
+
+\emph{Cycles.} Ipsen and Forrester \cite{IpsenForrester} computed the mean number of fixed points of homogeneous random maps in discrete time, and listed the mean number of periodic orbits as an open question, noting that it depends on more than local properties of the map. Chatziafratis, Panageas, Sanford and Stavroulakis \cite{Chatziafratis} proved that certain random maps of an interval, built from one wide random layer, have a point of period three with probability bounded below independently of the width; their theorem concerns the existence of cycles and not their stability. We know of no earlier proof of Theorem~\ref{thmA} for a network of the form \eqref{model}, and of no earlier statement of Theorem~\ref{thmB}, or of Theorem~\ref{thmC} for rest states other than zero. The parts of the argument that have no counterpart in \cite{LV} are the treatment of weights that are reused at every step (Section~\ref{sec:cycles}), the exclusion of nearly dependent phases (Section~\ref{sec:thin}), and the passage through a reducible pattern of types (Section~\ref{sec:types}).
+
+\subsection{Outline of the proof}\label{outline}
+Fix a possible rest state $x\neq0$. The numbers $(J\phi(x))_i$ are independent and centred Gaussian, with variance $q=g^2|\phi(x)|^2/N$. A Kac--Rice formula therefore writes the mean number of rest states with a given property as an integral over $x$. The integrand is the density of $J\phi(x)$ at $x$, times the mean of $|\det(I-J\diag\phi'(x))|$ over the event that the property holds, conditional on $J\phi(x)=x$. The property of interest is the \emph{mark}: $\norm J\le L$ for a fixed large $L$, and at most $\delta N$ eigenvalues of $J\diag\phi'(x)$ have real part greater than $1+\delta$. We show that the mean number of marked rest states is exponentially small, if $\delta$ is small.
+
+\smallskip\noindent\emph{Step 1.} For every $\kappa>0$ the determinant is at most $e^{\kappa N}$ on the mark, if $\delta$ is small enough and outside an event so rare that it does not matter. Without the mark the determinant may be exponentially large. So the growth of the number of solutions is removed, and any fixed exponential gain in probability now suffices.
+
+\smallskip\noindent\emph{Step 2.} The range of $q$ is divided into cells on which $q$ is nearly constant. Extremely small values of $q$ are treated separately: there the equation $J\phi(x)=x$ itself makes the determinant tiny. There are only polynomially many other cells. On each of them the density is compared with a fixed Gaussian density, under which the coordinates of $x$ look like a sample from $N(0,q)$ except with probability $e^{-cN}$.
+
+\smallskip\noindent\emph{Step 3.} For the points $x$ that remain, $q$ is bounded below and close to a positive solution $q_*$ of $q_*=g^2\E\phi(X)^2$ with $X\sim N(0,q_*)$. The Gaussian Poincar\'e inequality is strict for nonlinear $\phi$ and gives
+\begin{equation}\label{poincare}
+ q_*=g^2\,\E\phi(X)^2<g^2\,q_*\,\E\phi'(X)^2,\qquad\text{that is}\qquad r:=g^2\,\E\phi'(X)^2>1 .
+\end{equation}
+Heuristically, the spectrum of $J\diag\phi'(x)$ fills a disk of radius $\sqrt r$, which crosses the stability boundary. What we prove is this. For $1<z<\sqrt r$ the number $N^{-1}\log|\det(I-z^{-1}J\diag\phi'(x))|$ is typically at least a positive constant, while, outside an event of conditional probability at most $e^{-N}$, the mark forces it to be at most $\kappa$, for any fixed $\kappa>0$ once $\delta$ is small. A concentration estimate shows that this conflict has probability $e^{-cN}$.
+
+\smallskip
+For a cycle, all phases $x_0,\dots,x_{k-1}$ are unknown at once, and $q$ becomes the matrix $Q$ of inner products of the vectors $\phi(x_t)$. Two problems arise. The derivative of the lifted system contains every weight $k$ times. Section~\ref{sec:cycles} shows that this is invisible to regularised determinants and controls the small singular values directly. We first reduce nonzero cycles to their shortest signed periods and form $Q$ on the representatives. The matrix $Q$ may also be nearly singular, and then a naive covering of such matrices costs more than the factor $e^{-cN}$ that is available. Section~\ref{sec:thin} distinguishes three ranges. If the entries of $Q$ are strongly distorted by one step of the dynamics, the coordinates of $x$ must satisfy an unlikely near relation at a positive fraction of the units, and this pays for the covering. If $Q$ is extremely close to singular and not strongly distorted, then two phases agree almost exactly up to sign, or all phases are extremely small. In both cases a second solution lies very close to the first, the determinant in the counting formula is tiny, and the loss is recovered. In the remaining range few cells are needed.

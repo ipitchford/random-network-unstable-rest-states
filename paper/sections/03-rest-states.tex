@@ -1,0 +1,109 @@
+\section{Rest states of the network with one type}\label{sec:rest}
+In this section $m=1$ and there is one type. We prove Theorem~\ref{thmA}, and the same index statement for nonzero rest states when $0<g<1$.
+
+\subsection{Conditioning on a rest state}
+For $x\in\R^N\setminus0$ put
+\[
+ f=\phi(x),\quad D=\diag\phi'(x),\quad q=\frac{g^2|f|^2}N,\quad P=\frac{ff^T}{|f|^2},\quad A=JD=DF(x).
+\]
+Since $\phi$ is nondecreasing with $\phi'(0)=1$, $f\ne0$. The vector $x-J\phi(x)$ is Gaussian with mean $x$ and covariance $qI$, so the density in \eqref{KR} is that of $N(0,qI)$ at $x$. Given $J\phi(x)=x$, the law of $J$ is that of
+\begin{equation}\label{regression}
+ \frac{xf^T}{|f|^2}+\frac g{\sqrt N}G(I-P),
+\end{equation}
+with $G$ a matrix of independent standard normals. This differs from $gG/\sqrt N$ by a matrix of rank at most two. If $|x|\le L|f|$, which holds whenever $\norm J\le L$ and $J\phi(x)=x$, the first term has norm at most $L$. We call $x$ \emph{feasible} if $|x|\le L|f|$. Only feasible points contribute to counts that include the cutoff $\norm J\le L$. The second term in \eqref{regression} is a centred Gaussian matrix to which \eqref{norm} applies. So for every $A_1>0$ there is $L_{\rm aux}=L_{\rm aux}(L,A_1)$ such that under the conditional law $\P(\norm J>L_{\rm aux})\le e^{-A_1N}$, uniformly over feasible $x$. This would be false with $L$ in place of $L_{\rm aux}$, for instance when $|x|=L|f|$. Finally, $JD$ has the form \eqref{Afresh}, with $A^\circ=gN^{-1/2}GD$.
+
+\subsection{Typical points}
+\begin{definition}
+A sequence of feasible points $x=x^{(N)}\neq0$ is \emph{typical} if the empirical law of $(x_i/\sqrt q)_{i\le N}$ tends to $N(0,1)$ in $W_2$.
+\end{definition}
+
+\begin{lemma}\label{typ1}
+Let $0<g\ne1$. Along a typical sequence $q$ is bounded away from zero, and every limit point $q_*$ of $q$ satisfies \eqref{poincare} with $X\sim N(0,q_*)$. In particular $r=g^2\E\phi'(X)^2>1$.
+\end{lemma}
+\begin{proof}
+If $q\to0$ along a subsequence, write $x_i=\sqrt q\,y_i$. Then $\phi(x_i)^2/q$ is at most $Cy_i^2$ and is asymptotic to $y_i^2$ for bounded $y_i$. Dividing $q=(g^2/N)\sum\phi(x_i)^2$ by $q$ gives $1=g^2$ in the limit, by uniform integrability. This is excluded. Since $q$ is bounded, we may take $q\to q_*>0$, and then $q_*=g^2\E\phi(X)^2$.
+
+The strict inequality is the Gaussian Poincar\'e inequality. Let $X,Y$ be independent $N(0,q_*)$ variables. For $0<t<1$, integration by parts gives
+\[
+ \frac d{dt}\E\phi(X)\phi(tX+\sqrt{1-t^2}\,Y)=q_*\E\phi'(X)\phi'(tX+\sqrt{1-t^2}\,Y),
+\]
+first for smooth $\phi$ and then in integrated form by approximation. By the Cauchy--Schwarz inequality the right side is at most $q_*\E\phi'(X)^2$. Equality for some $t\in(0,1)$ would force $\phi'(X)=\phi'(tX+\sqrt{1-t^2}\,Y)$ almost surely, so $\phi'$ would be constant and $\phi$ unbounded. Integrate over $t\in(0,1)$; since $\E\phi(X)=0$, this gives $\E\phi(X)^2<q_*\E\phi'(X)^2$.
+\end{proof}
+
+\subsection{Few unstable directions are exponentially unlikely}
+\begin{proposition}\label{saving1}
+Let $0<g\neq1$. Along every typical sequence there are $c,\delta>0$ such that, under the conditional law \eqref{regression},
+\[
+ \P\bigl(\norm J\le L,\ JD\text{ has at most }\delta N\text{ eigenvalues with }\Ree\lambda>1+\delta\bigr)\le e^{-cN}\quad(N\text{ large}).
+\]
+If $g>1$ the same holds for $JD=J$ at $x=0$, under the unconditioned law.
+\end{proposition}
+\begin{proof}
+If the statement fails, there is a subsequence along which the probability exceeds $e^{-cN}$ with $c,\delta\to0$. Pass to a further subsequence with $q\to q_*$. We show that along it the statement holds with fixed $c,\delta>0$, which is a contradiction. Let $r>1$ be as in Lemma~\ref{typ1}, and fix $1<z<\sqrt r$. At the origin put $D=I$, $P=0$, $r=g^2$. We verify the hypotheses of Proposition~\ref{rowprop} for $B=I-JD/z$.
+
+\emph{Regularised determinant.} For $A^\circ=gN^{-1/2}GD$, expand $\det(I-A^\circ/z)$ into principal minors. Minors with different index sets are uncorrelated, and
+\[
+ \E|\det(I-A^\circ/z)|^2=\sum_{j}j!\,e_j(w),\qquad w_i=\frac{g^2\phi'(x_i)^2}{Nz^2}.
+\]
+Here $\max w_i\le C/N$ and $\sum w_i\to r/z^2>1$. By Lemmas~\ref{symmetric} and~\ref{secondmoment} and by \eqref{Wlip}, there is $b>0$ with $W_\eta(B)\ge b$ w.h.p.\ for every fixed $\eta$.
+
+\emph{Row variances.} The groups are single rows. The $i$-th coordinate of $Bu$ has variance $V(u)/N$ with
+\[
+ V(u)=g^2z^{-2}|(I-P)Du|^2,
+\]
+for every $i$. At the origin $V(u)=g^2z^{-2}$ for unit vectors, and \ref{H1} and \ref{H2} hold. Let $x\ne0$. Let $\mathcal L$ be a list of at least $c_0N$ sites with $\phi'(x_i)\ge\frac12$; it exists because $\phi'$ is continuous, $\phi'(0)=1$ and the limiting law has a positive density. We prove \ref{H1} and \ref{H2} on the event $\norm J\le L_{\rm aux}$, which holds w.h.p., by contradiction. Suppose that there is a sequence of unit vectors $u$ with $V(u)\to0$ that satisfy $(Bu)_l=o(1)$ in the $\ell^2$ sense over all sites $l$ outside a set $\mathcal D$, where either $\mathcal D=\emptyset$, or $\mathcal D$ consists of $p=o(N)$ members of $\mathcal L$ and one more site $i$ with $u_i=0$. (If \ref{H2} fails for all choices of $c$ and $c_0$, such a sequence with $p/N\to0$ exists.) Since $(I-P)Du\to0$,
+\[
+ Du=\frac{a}{\sqrt N}f+o(1),\qquad a=\frac{\sqrt N\,f\cdot Du}{|f|^2}=O(1),
+\]
+because $|f|^2/N\to q_*/g^2>0$. Here and below $o(1)$ is a vector of norm tending to zero. Apply $J$ and use $Jf=x$: $JDu=aN^{-1/2}x+o(1)$. Since $zBu=zu-JDu$,
+\[
+ zu_l=\frac a{\sqrt N}x_l+o(1)\quad\text{over the sites }l\notin\mathcal D .
+\]
+On the members of $\mathcal L$ in $\mathcal D$, $\phi'\ge\frac12$ and $|\phi|\le C$, so the first display bounds the norm of $u$ there by $C|a|(p/N)^{1/2}+o(1)\to0$. At the extra site $u_i=0$. Since $|u|=1$ and $|x|^2/N$ is bounded, $|a|$ is bounded below. Insert the second display into the first over the sites outside $\mathcal D$ and divide by $a$:
+\[
+ \frac1N\sum_{l\notin\mathcal D}\bigl|x_l\phi'(x_l)-z\phi(x_l)\bigr|^2\to0 .
+\]
+The omitted sites are $o(N)$ in number, so by uniform integrability $X\phi'(X)=z\phi(X)$ almost surely, and then $s\phi'(s)=z\phi(s)$ for all real $s$. Dividing by $s\to0$ gives $1=z$, a contradiction.
+
+\emph{Conclusion.} Proposition~\ref{rowprop} gives $\P(\ell(I-A/z)\le b/4)\le e^{-cN}$. By Lemma~\ref{smallindex} with $\kappa=b/8$ and the present $z$, for small $\delta$ the event in the proposition is contained, up to probability $e^{-N}$, in $\{\ell(I-A/z)\le b/8\}$.
+\end{proof}
+
+\subsection{Summing over all rest states}
+\begin{proposition}\label{count1}
+Let $0<g\ne1$. There are $c,\delta>0$ such that the expected number of rest states $x\ne0$ of networks with $\norm J\le L$ that have at most $\delta N$ eigenvalues of $DF(x)$ with real part $>1+\delta$ is at most $e^{-cN}$ for large $N$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal M_\delta$ be the event that $\norm J\le L$ and $JD$ has at most $\delta N$ eigenvalues with real part $>1+\delta$. By Lemma~\ref{kacrice} on $O=\R^N\setminus0$, the expectation is
+\begin{equation}\label{KR1}
+ \int_{x\ne0}p_x\,\E\bigl[|\det(I-JD)|1_{\mathcal M_\delta}\bigm|J\phi(x)=x\bigr]dx,\qquad p_x=\prod_{i=1}^N\frac{e^{-x_i^2/(2q)}}{\sqrt{2\pi q}} .
+\end{equation}
+The integrand vanishes unless $x$ is feasible.
+
+\emph{Uniform savings.} There are $\theta,\delta_0,c_1>0$ such that, for large $N$ and every feasible $x$ for which the empirical law of $(x_i/\sqrt q)$ has $W_2$-distance at most $\theta$ from $N(0,1)$, $\P(\mathcal M_{\delta_0}|J\phi(x)=x)\le e^{-c_1N}$. Otherwise, choosing $\theta,\delta_0,c_1\to0$, we would find a typical sequence that contradicts Proposition~\ref{saving1}. Next, by \eqref{sanov}, the probability that the empirical law of $N$ independent standard normals has distance more than $\theta/2$ from $N(0,1)$ is at most $e^{-c_2N}$. Let $c_3=\min(c_1,c_2)$. Lemma~\ref{smallindex} with $z=1$, $\kappa=c_3/4$ and large $A_0$ gives $\delta\le\delta_0$ such that, for all feasible $x$,
+\begin{equation}\label{weight}
+ \E\bigl[|\det(I-JD)|1_{\mathcal M_\delta}\bigm|J\phi(x)=x\bigr]\le e^{c_3N/4}\,\P(\mathcal M_\delta|J\phi(x)=x)+C^Ne^{-A_0N}.
+\end{equation}
+We choose $A_0$ so large that the last term is at most $e^{-c_3N}$.
+
+\emph{The range $q\ge e^{-N^2}$.} Let $\tau>0$ be small. Divide the range $e^{-N^2}\le q\le C$ into $O(N^2/\tau)$ cells $\hat q/(1+\tau)<q\le\hat q$. On a cell, $p_x\le(1+\tau)^{N/2}\hat p(x)$, where $\hat p$ is the density of $N(0,\hat qI)$. If $x/\sqrt{\hat q}$ has empirical law within $\theta/2$ of $N(0,1)$ and $\tau$ is small, then $x/\sqrt q$ has empirical law within $\theta$. So the part of \eqref{KR1} from one cell is at most
+\[
+ (1+\tau)^{N/2}\Bigl(e^{c_3N/4}\bigl(e^{-c_1N}+e^{-c_2N}\bigr)+e^{-c_3N}\Bigr)\le e^{-c_3N/2}
+\]
+for small $\tau$ and large $N$. Sum over the cells.
+
+\emph{The range $q<e^{-N^2}$.} A feasible $x$ has $|x|\le L|f|=C\sqrt{Nq}$, which is less than one. When $J\phi(x)=x$ we have $(I-JD)x=J(\phi(x)-Dx)$, and $|\phi(s)-s\phi'(s)|\le C|s|^{1+\alpha}$ for $|s|\le1$. So $\smin(I-JD)\le C|x|^\alpha$ and
+\[
+ |\det(I-JD)|\le C^N|x|^\alpha\le C^N(Nq)^{\alpha/2}.
+\]
+Cells as above, continued to $q\to0$, contribute at most $C^NN^{\alpha/2}\sum_{\hat q}\hat q^{\alpha/2}\le C^NN^{\alpha/2}e^{-\alpha N^2/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+Take $\eps=\delta/2$ with the smaller of the values $\delta$ of Propositions~\ref{saving1} (at the origin) and~\ref{count1}. By Markov's inequality and \eqref{norm}, outside an event of probability $e^{-cN}$ every rest state has at least $\eps N$ eigenvalues of $DF$ with real part greater than $1+\eps$. This is (i). We show that (ii) holds for every matrix with property (i).
+
+The vector field $-x+F(x)$ is $C^1$ and globally Lipschitz, so its time-one map $f$ is a $C^1$ diffeomorphism. At a rest state $p$, $Df(p)=\exp(DF(p)-I)$ has at least $\eps N$ eigenvalues of modulus greater than $e^{\eps}$. Choose $h\in(1,e^\eps)$ different from all moduli and let $B_p$ be the ball of Lemma~\ref{cone}. Countably many of the interiors of the balls $B_p$ cover the set of rest states, since $\R^N$ is second countable. If $x(t)\to p$, then $p$ lies in the interior of one of the chosen balls $B_{p'}$, and $f^n(x(0))\in\mathcal T_{p'}$ for some $n\ge0$. So $x(0)$ belongs to the countable union of the sets $f^{-n}(\mathcal T_{p'})$. Each is null, because $f^{-n}$ is $C^1$.
+\end{proof}
+
+\begin{remark}\label{dimension}
+Since $f^{-n}$ is locally Lipschitz, the last union has Hausdorff dimension at most $N-\eps N$, by Lemma~\ref{cone}. This follows \cite[\S9.3]{LV}, where the corresponding bound for Lotka--Volterra systems is proved. No hyperbolicity of the rest states is used, and it does not matter whether their number is finite.
+\end{remark}

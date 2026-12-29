@@ -1,0 +1,32 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+          cd package
+          sha256sum -c --strict --quiet SHA256SUMS
+      - name: Packages (the versions used before release)
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.4.6 scipy==1.17.1 sympy==1.14.0
+      - name: Numerical illustration, compared with the recorded results
+        run: |
+          set -euo pipefail
+          python3 -I -B package/run.py "$RUNNER_TEMP/run" | tee "$RUNNER_TEMP/run.log"
+          test "$(tail -n 1 "$RUNNER_TEMP/run.log")" = "threecycle.txt agrees"

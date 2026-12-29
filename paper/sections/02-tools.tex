@@ -1,0 +1,154 @@
+\section{Tools}\label{sec:tools}
+
+\subsection{Conventions}
+$C,c>0$ denote constants depending only on the fixed data; they may change from line to line. Vector norms are Euclidean, matrix norms are operator norms, and $\norm\cdot_F$ is the Frobenius norm. For symmetric matrices $A\preceq B$ means that $B-A$ is positive semidefinite. An event holds \emph{with high probability} (w.h.p.) if its probability tends to one. A statement made ``along a sequence'' refers to $N\to\infty$ through that sequence; uniform statements are obtained from sequential ones by contradiction.
+
+For a finite list of points $y_1,\dots,y_n\in\R^m$ the \emph{empirical law} is $n^{-1}\sum_i\delta_{y_i}$. We measure its distance to a law on $\R^m$ in the Wasserstein metric $W_2$. Convergence in $W_2$ is weak convergence together with convergence of second moments, and it implies that $|y_i|^2$ is uniformly integrable: the average of $|y_i|^2$ over any $o(n)$ of the indices, taken with weight $1/n$, tends to zero. If $y_i$ are independent $N(0,I_m)$ then for every $\theta>0$
+\begin{equation}\label{sanov}
+ \P\bigl(W_2(\text{empirical law of }(y_i),N(0,I_m))>\theta\bigr)\le e^{-c(\theta)n}\qquad(n\text{ large}).
+\end{equation}
+Indeed finitely many bounded continuous test functions and the function $|y|^2$ determine a neighbourhood in $W_2$, and each average has exponentially small deviations because $e^{t|y|^2}$ is integrable for small $t>0$.
+
+\emph{Gaussian concentration.} If $f:\R^n\to\R$ has Lipschitz constant $b$ and $\xi$ is a standard normal vector, then
+\begin{equation}\label{conc}
+ \E e^{t(f(\xi)-\E f(\xi))}\le e^{\pi^2b^2t^2/8},\qquad \P(|f(\xi)-\E f(\xi)|>s)\le2e^{-2s^2/(\pi^2b^2)} .
+\end{equation}
+For smooth $f$ let $\xi'$ be an independent copy and $\xi_\theta=\xi\sin\theta+\xi'\cos\theta$, $\dot\xi_\theta=\xi\cos\theta-\xi'\sin\theta$, two independent standard normal vectors for each $\theta$. By Jensen's inequality, applied first to $\xi'$ and then to the average over $\theta\in[0,\pi/2]$,
+\[
+ \E e^{t(f(\xi)-\E f)}\le\E e^{t(f(\xi)-f(\xi'))}\le\frac2\pi\int_0^{\pi/2}\E e^{(\pi/2)t\nabla f(\xi_\theta)\cdot\dot\xi_\theta}d\theta\le e^{\pi^2b^2t^2/8}.
+\]
+
+\emph{Norm cutoff.} Let $J$ be as in \eqref{typesmodel}, the scalar model being the case of one type. For every $A>0$ there is $L$ with
+\begin{equation}\label{norm}
+ \P(\norm J>L)\le e^{-AN},
+\end{equation}
+because $\norm J\le2\max|u^TJv|$ over $\tfrac14$-nets of the two unit spheres, each of at most $9^N$ points, and each $u^TJv$ is Gaussian with variance at most $C/N$. The same proof applies to submatrices, and to matrices whose rows are independent centred Gaussian vectors with covariance at most $CI/N$. A deterministic mean of bounded norm is added separately.
+
+We fix one value $L\ge1$ for which \eqref{norm} holds with $A=1$. \emph{This $L$ is used as the cutoff in all counts and in the notion of a feasible point, and it is never changed.} Conditional laws of $J$, given that a feasible point is a solution, will satisfy a bound of the form \eqref{norm} only with a larger constant $L_{\rm aux}$, which depends on $L$, on $A$ and on the fixed data. The conditional probability of $\{\norm J\le L\}$ may be small or zero, and nothing below requires a lower bound for it. On $\{\norm J\le L\}$ every point of $F(\R^N)$ has norm at most $C\sqrt N$, since $\phi$ is bounded. In particular this holds for all rest states and all points of cycles.
+
+\subsection{Counting marked solutions}
+\begin{lemma}\label{kacrice}
+Let $H(x,\xi)=h_0(x)+B(x)\xi$ with $x\in O\subset\R^d$ open, $\xi$ a standard normal vector in $\R^n$, $n\ge d$, and $h_0,B$ of class $C^1$. Assume $B(x)$ has rank $d$ for all $x\in O$. Then almost surely every root $x\in O$ of $H(\cdot,\xi)$ is regular, meaning $\det\partial_xH\ne0$. For every Borel function $\chi:O\times\R^n\to[0,\infty)$,
+\begin{equation}\label{KR}
+ \E\sum_{x\in O:\,H(x,\xi)=0}\chi(x,\xi)=\int_O p_x(0)\;\E\bigl[\,|\det\partial_xH(x,\xi)|\,\chi(x,\xi)\bigm|H(x,\xi)=0\bigr]\,dx
+\end{equation}
+as an identity in $[0,\infty]$. Here $p_x$ is the density of $H(x,\xi)$ and the conditional law is the Gaussian law of $\xi$ on the affine space $\{H(x,\cdot)=0\}$.
+\end{lemma}
+\begin{proof}
+Partition $O$ into finitely many Borel sets, on each of which one fixed $d\times d$ minor $B_1(x)$ of $B(x)$ is nonsingular. Freeze the normals $\xi_2$ outside this minor. On the open set where $\det B_1\neq0$ the equation reads $\xi_1=u(x)$ for a $C^1$ map $u$, and at a root $\partial_xu=-B_1^{-1}\partial_xH$. The set of critical values of $u$ has measure zero: on a compact set, a cube of side $s$ that contains a critical point is mapped into a box with $d-1$ sides $O(s)$ and one side $o(s)$, uniformly, and there are $O(s^{-d})$ cubes. Since $\xi_1$ has a density, almost surely all roots are regular. Near regular points $u$ is locally invertible. A countable partition into injectivity domains and the change of variables $\xi_1=u(x)$ give the sum over roots as an integral over $x$ with weight $|\det\partial_xH|/|\det B_1|$. Integrating over $\xi_2$ gives \eqref{KR}, by Tonelli's theorem.
+\end{proof}
+No integrability is claimed in \eqref{KR}. It will be applied to functions $\chi$ that contain a norm cutoff, and the finiteness of the right side is then a consequence of the estimates.
+
+\subsection{Few unstable directions make the determinant small}
+Let $m$ be fixed. We consider real matrices of dimension $mn$, with $c_0N\le n\le N$, written in $m\times m$ blocks:
+\begin{equation}\label{Afresh}
+ A=A^\circ+A',\qquad A^\circ_{ij}=N^{-1/2}G_{ij}B_{ij}\quad(1\le i,j\le n),
+\end{equation}
+where $G_{ij}$ are independent $N(0,1)$ for distinct ordered pairs $(i,j)$, the blocks $B_{ij}$ are deterministic with $\norm{B_{ij}}\le C_0$, and $\rank A'\le C_0$. The index $i$ is called a \emph{site} and the index within a block a \emph{phase}. Say that $A$ has \emph{small index} $\delta$ if at most $\delta N$ of its eigenvalues lie in the region $|\lambda|>1+\delta$. For $m=1$ we also use the variant with the region $\Ree\lambda>1+\delta$. The scalar rows within one block row of $A^\circ$ may be dependent, but \eqref{norm} holds for $A^\circ$ with a suitable constant, by the same proof: for unit vectors $u,v$
+\[
+ \Var(u^TA^\circ v)=\frac1N\sum_{i,j}(u_i^TB_{ij}v_j)^2\le\frac{C_0^2}N .
+\]
+
+\begin{lemma}\label{smallindex}
+Let $\kappa,A_0,C_1>0$ and $z\ge1$. There are $\delta>0$ and $N_0$, depending only on these numbers and on $m,c_0,C_0$, such that for $N\ge N_0$
+\[
+ \P\Bigl(\norm A\le C_1,\ A\text{ has small index }\delta,\ N^{-1}\log|\det(I-A/z)|>\kappa\Bigr)\le e^{-A_0N}.
+\]
+The matrix $A'$ may depend on $G$. The same holds for the half-plane variant.
+\end{lemma}
+\begin{proof}
+\emph{Traces.} For each fixed $j\ge1$ and $s>0$,
+\begin{equation}\label{traces}
+ \P\bigl(\norm A\le C_1,\ N^{-1}|\tr A^j|>s\bigr)\le e^{-A_0N}\qquad(N\text{ large}).
+\end{equation}
+By the remark before the lemma we may assume $\norm{A^\circ}\le C$, where $C$ depends on $A_0$. A perturbation of bounded rank and bounded norm changes $\tr A^j$ by $O_j(1)$, by telescoping, so it suffices to treat $A^\circ$. In the expansion of $\E\tr(A^\circ)^j$ over closed directed walks of length $j$ on the sites, a nonzero term uses each directed edge at least twice, since the $G_{ij}$ are independent and centred. So there are at most $j/2$ distinct edges. Each visited site has an outgoing edge of the walk, so there are at most $j/2$ sites, and $N^{-1}\E\tr(A^\circ)^j=O_j(N^{j/2-j/2-1})=O_j(1/N)$. On the convex set $\{\norm{A^\circ}\le C\}$ the function $N^{-1}\tr(A^\circ)^j$ of the normals has Lipschitz constant $C_j/N$, because $|\tr(M^j-M'^j)|\le jC^{j-1}\sqrt{mn}\,\norm{M-M'}_F$ and $\norm{M-M'}_F\le CN^{-1/2}\norm{G-G'}_F$. Extend it from this set to a Lipschitz function with the same constant. The mean changes by an exponentially small amount, and \eqref{conc} bounds deviations of fixed size by $2e^{-cN^2}$. This proves \eqref{traces}.
+
+\emph{A deterministic statement.} There are $J_0,s,\delta,N_0$ such that every real matrix $A$ of dimension $mn$, $N\ge N_0$, with $\norm A\le C_1$, $N^{-1}|\tr A^j|\le s$ for $1\le j\le J_0$ and small index $\delta$ satisfies $N^{-1}\log|\det(I-A/z)|\le\kappa$. Together with \eqref{traces} this proves the lemma. Suppose it fails. Then there is a sequence of matrices with $J_0\to\infty$ and $s,\delta\to0$ which violate the conclusion. Let $\nu$ be a weak limit of $N^{-1}$ times the counting measures of their eigenvalues. It is supported in $\{|w|\le1\}$, or in $\{\Ree w\le1,\ |w|\le C_1\}$ for the variant, and $\int w^jd\nu=0$ for all $j\ge1$. The function
+\[
+ h(\zeta)=\int\log|1-w/\zeta|\,d\nu(w)
+\]
+vanishes for $|\zeta|>C_1$ by its power series, and it is harmonic on the connected set $\{|\zeta|>1\}$, respectively $\{\Ree\zeta>1\}$. So it vanishes there. For real $\zeta\downarrow1$ the function $\log|\zeta-w|$ decreases to $\log|1-w|$ on the support of $\nu$, hence $h(1)=0$ as well by monotone convergence. For every $T>0$, by weak convergence,
+\[
+ \limsup N^{-1}\log|\det(I-A/z)|\le\int\max(\log|1-w/z|,-T)\,d\nu(w),
+\]
+and the right side tends to $h(z)=0$ as $T\to\infty$. This contradicts the violation.
+\end{proof}
+
+\subsection{Regularised determinants}
+Let $z\ge1$. For a square matrix $B$ of dimension $mn$ and $\eta>0$ put
+\[
+ \ell(B)=N^{-1}\log|\det B|,\qquad W_\eta(B)=(2N)^{-1}\log\det(BB^T+\eta^2I)\ \ge\ \ell(B).
+\]
+The gradient of $W_\eta$ has Frobenius norm $N^{-1}\bigl(\sum_js_j^2/(s_j^2+\eta^2)^2\bigr)^{1/2}\le C/(\eta\sqrt N)$, where $s_j$ are the singular values. Hence, with $A$ as in \eqref{Afresh},
+\begin{equation}\label{Wlip}
+\begin{gathered}
+ W_\eta(I-A^\circ/z)\ \text{has Lipschitz constant } C/(N\eta)\ \text{in the normals},\\
+ |W_\eta(I-A/z)-W_\eta(I-A^\circ/z)|\le C\eta^{-1}N^{-1/2}\quad\text{if }\norm{A'}\le C .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{secondmoment}
+Suppose $\E|\det(I-A^\circ/z)|^2\ge e^{2\beta N}$ with $\beta>0$ fixed. Then for every fixed $\eta>0$, $\E W_\eta(I-A^\circ/z)\ge\beta-o(1)$, and $W_\eta(I-A^\circ/z)\ge\beta/2$ w.h.p. The value $\beta$ does not depend on $\eta$. The same holds for any matrix $A^\circ$ whose entries are linear functions of independent standard normals, if the map from the normals to $A^\circ$ has Lipschitz constant at most $CN^{-1/2}$ in the Frobenius norm.
+\end{lemma}
+\begin{proof}
+Write $W$ for $W_\eta(I-A^\circ/z)$. It has Lipschitz constant $C/(N\eta)$ in the normals. Since $W\ge\ell$, we have $\E e^{2NW}\ge e^{2\beta N}$, while \eqref{conc} with $t=2N$ and $b=C/(N\eta)$ gives $\E e^{2N(W-\E W)}\le C_\eta$. Hence $\E W\ge\beta-C_\eta/N$. Use \eqref{conc} again.
+\end{proof}
+
+\begin{lemma}\label{symmetric}
+Let $w_1,\dots,w_n\ge0$ with $\sum w_i\ge\rho_0>1$ and $\max w_i\le C/N$. There are $u>0$ and $\beta>0$, depending on $\rho_0$ and $C$, with $j!\,e_j(w)\ge e^{\beta N}$ for $j=\lfloor uN\rfloor$ and large $N$, where $e_j$ is the elementary symmetric polynomial.
+\end{lemma}
+\begin{proof}
+$j!\,e_j(w)$ is the sum of $w_{i_1}\cdots w_{i_j}$ over ordered $j$-tuples of distinct indices. Choosing the indices one after another gives $j!\,e_j(w)\ge\prod_{s=0}^{j-1}(\rho_0-Cs/N)$, and $\int_0^u\log(\rho_0-Cs)\,ds>0$ for small $u$.
+\end{proof}
+
+\subsection{From row variances to an exponential lower bound}\label{sec:rows}
+The next proposition removes the regularisation. Let $B$ be a random square matrix of dimension $mn$, $c_0N\le n\le N$, whose rows are divided into $n$ independent \emph{groups} of $m$ rows. The columns are divided in the same way, and for $u\in\R^{mn}$ we write $u_i\in\R^m$ for the part belonging to group $i$. Suppose that the entries of group $i$ are affine functions of a Gaussian vector and that for each deterministic $u$ the covariance matrix of the $i$-th group of $Bu$ is $V_i(u)/N$, with $\norm{V_i(u)}\le C|u|^2$. Suppose also that there are a constant $c>0$ and a deterministic list $\mathcal L$ of at least $c_0N$ groups such that the following hold w.h.p.
+\begin{enumerate}[label=(H\arabic*)]
+\item\label{H1} $\norm B\le C$, and $V_i(u)\succeq cI$ for all $i$ and all unit vectors $u$ with $|Bu|\le c$.
+\item\label{H2} For all integers $p$ with $\log N\le p\le c_0N$ and all groups $i$: if $u$ is a unit vector with $u_i=0$, and $(Bu)_l=0$ for all groups $l$ other than $i$ and the first $p$ members of $\mathcal L$, then $V_l(u)\succeq cI$ for all $l$.
+\end{enumerate}
+
+\begin{proposition}\label{rowprop}
+Assume \ref{H1}, \ref{H2}, and that for some fixed $b>0$ and every fixed $\eta>0$, $W_\eta(B)\ge b$ w.h.p. Then there is $c'>0$ with $\P(\ell(B)\le b/4)\le e^{-c'N}$ for large $N$. The constant $c'$ depends only on $m$ and $b$.
+\end{proposition}
+\begin{proof}
+We may decrease $c_0$, and assume that $(m+1)p\le mn$ and $p\le n/2$ for all $p\le c_0N$. Each group is a function of at most $mn\cdot m$ independent normals, after reduction to the rank of its covariance, so there are $O(N^2)$ normals in all.
+
+\emph{(a) The least singular value.} We show $\smin(B)\ge N^{-5}$ w.h.p. First, $\det B$ is not identically zero as a polynomial in the normals. Otherwise let $\varrho<mn$ be the maximal rank of $B$, which is attained almost surely. Choose a point of rank $\varrho$ at which the statement in \ref{H1} holds. Near it the rank is constant, so there is a smooth unit vector $u$ with $Bu=0$. Differentiating in a normal $\omega_k$ and multiplying by a unit vector $v$ with $v^TB=0$ gives $v^T(\partial_kB)u=0$ for all $k$. But $\sum_k(v^T(\partial_kB)u)^2=N^{-1}\sum_iv_i^TV_i(u)v_i\ge c/N$. So $\det B\ne0$ almost surely.
+
+The function $f=\smin(B)$ is Lipschitz, hence differentiable almost everywhere. Consider a point of differentiability with $0<f<c$ at which \ref{H1} holds, and let $u$ be a unit vector with $|Bu|=f$. With $u$ held fixed, $|Bu|\ge f$ with equality at this point, so both have the same gradient, and
+\[
+ |\nabla f|^2=\sum_k\bigl(v^T(\partial_kB)u\bigr)^2=N^{-1}\sum_iv_i^TV_i(u)v_i\ge c/N,\qquad v=Bu/f .
+\]
+On a line in the direction of one normal, $B$ changes by a multiple of a matrix of rank at most $m$. So $\det(B^TB-t^2I)$, which up to sign is the determinant of $\bigl(\begin{smallmatrix}tI&B^T\\B&tI\end{smallmatrix}\bigr)$, is a polynomial of degree at most $2m$ in that normal, and for all but finitely many $t$ it is not identically zero. Hence $f$ takes almost every value $t$ at most $2m$ times on the line, and $\int|\partial_kf|1_{0<f<h}\,d\omega_k\le2mh$. Since $\sum_k|\partial_kf|\ge|\nabla f|$, summing over the $O(N^2)$ normals gives
+\[
+ \P(\text{\ref{H1} holds and }0<f<h)\le C\sqrt N\cdot N^2\cdot h .
+\]
+Take $h=N^{-5}$.
+
+\emph{(b) Intermediate singular values.} Let $C_0$ be large and let $p$ be a power of two in $[C_0\log N,c_0N]$. Remove the first $p$ groups of $\mathcal L$. Let $i$ be a remaining group. Let $\mathcal U$ be the space of $u$ with $u_i=0$ that are annihilated by all remaining groups other than $i$. It is determined by those groups, and $\dim\mathcal U\ge m(p+1)-m=mp$. The condition $V_i(u)\succeq cI$ for the unit vectors $u\in\mathcal U$ also depends only on those groups. Where it holds, for each unit vector $w\in\R^m$ the projection to $\mathcal U$ of the row $\sum_sw_sB_{(i,s)}$ has covariance at least $cI/N$ on $\mathcal U$, given the other groups. By the bound on the Gaussian density and the volume of a ball in dimension $mp$, it lies in a given ball of radius $c'\sqrt{p/N}$ with probability at most $e^{-c''p}$, if $c'$ is small, and $c''$ can be made as large as we like by reducing $c'$. A net of $w$ of mesh $c\,c'\sqrt{p/N}$ has $O(N^m)$ points. The condition fails for some $p$, $i$ only if \ref{H2} fails. So w.h.p., for all these $p$ and $i$ and all unit $w$, the combination $\sum_sw_sB_{(i,s)}$ has distance at least $c\sqrt{p/N}$ from the span of the other remaining groups. Hence every remaining row has at least this distance from the span of all other remaining rows. For the matrix $M$ of remaining rows, the diagonal entries of $(MM^T)^{-1}$ are the inverse squares of these distances, so $\sum_js_j(M)^{-2}\le CN^2/p$, and the $p$-th smallest singular value of $M$ is at least $cp/N$. Restoring $mp$ rows moves this bound to the $(m+1)p$-th smallest singular value of $B$.
+
+\emph{(c) Removing $\eta$.} Order the singular values of $B$ increasingly. W.h.p. the first $O(\log N)$ of them are at least $N^{-5}$, the $j$-th is at least $cj/N$ for $C\log N\le j\le cN$, and the others are at least $c$. Therefore
+\[
+ 0\le W_\eta(B)-\ell(B)=\frac1{2N}\sum_j\log\Bigl(1+\frac{\eta^2}{s_j^2}\Bigr)\le\frac{C(\log N)^2}N+C\int_0^{C}\log\Bigl(1+\frac{C\eta^2}{t^2}\Bigr)dt+C\eta^2 .
+\]
+The integral tends to zero with $\eta$. Choosing $\eta$ small gives $\ell(B)\ge b/2$ w.h.p.
+
+\emph{(d) Concentration of the determinant itself.} For every $a>0$ there is $c(a,m)>0$ with
+\begin{equation}\label{logdet}
+ \P\bigl(|\log|\det B|-\E\log|\det B||>aN\bigr)\le2e^{-c(a,m)N}.
+\end{equation}
+With the other groups fixed, $\det B$ is a polynomial $P$ of degree at most $m$ in the normals of one group. Let $U,V$ be independent copies of those normals. We claim $\P(|\log|P(U)/P(V)||>t)\le Ce^{-t/(2m)}$. Put $U_\theta=U\cos\theta+V\sin\theta$. For every $\theta$ the pair $(U_\theta,U_{\theta+\pi/2})$ has the law of $(U,V)$, and if the logarithm of the ratio exceeds $t$ in absolute value, then one of the two values of $|P|$ is less than $e^{-t}$ times the other. So it suffices to bound, for a uniform angle $\theta$, the probability that $|P(U_\theta)|<e^{-t}\max_{\theta'}|P(U_{\theta'})|$. Now $e^{im\theta}P(U_\theta)$ is a polynomial of degree at most $2m$ in $e^{i\theta}$. If its modulus is below $e^{-t}$ times its maximum, then $e^{i\theta}$ is closer to one of its at most $2m$ roots than $e^{-t/(2m)}$ times the largest distance from that root to the unit circle. The set of such $\theta$ has measure at most $Ce^{-t/(2m)}$. The claim follows; polynomials that vanish identically occur with probability zero by (a).
+
+Replacing the groups one at a time by independent copies shows that $\log|\det B|$ differs from $\log|\det B^*|$, for an independent copy $B^*$, by an integrable variable, so by Fubini's theorem it is integrable. Reveal the groups one at a time. Let $B^{(i)}$ be $B$ with group $i$ resampled. The $i$-th martingale difference is the conditional mean of $\log|\det B|-\log|\det B^{(i)}|$ given the first $i$ groups. By Jensen's inequality its exponential moment at $s$, conditional on the first $i-1$ groups, is at most that of $\log|\det B|-\log|\det B^{(i)}|$. This variable is symmetric given the first $i-1$ groups, and its exponential moment is at most $e^{C_ms^2}$ for small $|s|$ by the claim. Iterate over the groups and use Markov's inequality.
+
+\emph{Conclusion.} By (c) and \eqref{logdet} with $a=b/12$, $\E\ell(B)\ge b/2-b/12$ for large $N$. A second use of \eqref{logdet} gives the proposition.
+\end{proof}
+
+\subsection{Points that converge to an unstable fixed point}
+\begin{lemma}\label{cone}
+Let $f:\R^n\to\R^n$ be $C^1$ near a fixed point $p$, and suppose $Df(p)$ has at least $e\ge1$ eigenvalues of modulus greater than $h>1$, and none of modulus $h$. There are a splitting $\R^n=E_+\oplus E_-$ into $Df(p)$-invariant subspaces with $\dim E_+\ge e$, a norm on each, and a closed ball $B_p$ centred at $p$ such that the trapped set $\mathcal T_p=\{y:f^j(y)\in B_p\text{ for all }j\ge0\}$ contains no two distinct points $y,y'$ with $y-y'\in\mathcal K$, where $\mathcal K=\{u+w:u\in E_+,w\in E_-,|w|\le|u|\}$. In particular $\mathcal T_p$ is a closed subset of the graph of a Lipschitz function over a subset of $E_-$. It has measure zero and Hausdorff dimension at most $n-e$. The statement holds with $B_p$ replaced by any smaller closed ball.
+\end{lemma}
+\begin{proof}
+Let $E_+$ be the sum of the generalised eigenspaces for eigenvalues of modulus $>h$, and $E_-$ that of the others. By rescaling Jordan chains one finds norms with $|Df(p)u|\ge\mu|u|$ on $E_+$ and $|Df(p)w|\le\nu|w|$ on $E_-$, where $\mu>h>\nu$ and $\mu>1$. In a small ball the remainder $f-Df(p)$ has Lipschitz constant $\iota$ as small as desired. If $y-y'=u+w\in\mathcal K\setminus0$, then $f(y)-f(y')$ has components of norm at least $(\mu-2\iota)|u|$ and at most $(\nu+2\iota)|u|$ in $E_+$ and $E_-$. So it lies in $\mathcal K$, and its $E_+$ component has grown by a factor greater than one. Two trapped points cannot satisfy this for ever. Thus $|u|<|w|$ for differences of distinct trapped points.
+\end{proof}

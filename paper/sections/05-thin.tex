@@ -1,0 +1,182 @@
+\section{Nearly dependent phases}\label{sec:thin}
+To sum over solutions one must cover the possible matrices $Q$ in \eqref{Q} by cells on which $Q$ is constant up to a fixed factor. If $Q$ is allowed eigenvalues down to $e^{-l}$ in arbitrary directions, the number of cells can be as large as $e^{Cl}$, and for $l\gg N$ this is more than the factor $e^{-cN}$ can pay for. This section shows that such $Q$ do not occur, except when two phases nearly agree up to sign, and that this exception contributes a negligible amount.
+
+\subsection{An estimate for sums of sigmoids}
+For a vector $b\in\R^m$ and an integer $d\ge1$ let $b^{\otimes d}$ be its tensor power. For $v\in\R^m$ and vectors $b_1,\dots,b_m$ we have
+\begin{equation}\label{had}
+ \Bigl\|\sum_tv_tb_t^{\otimes d}\Bigr\|^2=v^T\,(b_s\cdot b_t)^{\circ d}_{s,t}\,v ,
+\end{equation}
+where $M\had d$ is the entrywise $d$-th power of a matrix $M$. In particular $M\succeq M'\succeq0$ implies $M\had d\succeq M'^{\circ d}$, by the Schur product theorem.
+
+\begin{lemma}\label{sublevel}
+Let $E$ be a finite set of odd degrees at which the Taylor series of $\phi$ at $0$ has a nonzero coefficient, containing the first $m$ such degrees. Let $C_0,\Lambda>0$. There are $C,\beta>0$ such that for all $b_1,\dots,b_m\in\R^m$ with $|b_t|\le C_0$ and all $v\in\R^m$, with
+\[
+ h(y)=\sum_{t=1}^mv_t\phi(b_t\cdot y),\qquad M=\max_{d\in E}\Bigl\|\sum_tv_tb_t^{\otimes d}\Bigr\|>0,
+\]
+and $Z$ a standard normal vector in $\R^m$,
+\[
+ \P(|Z|\le\Lambda,\ |h(Z)|\le uM)\le Cu^\beta\qquad(0<u<1).
+\]
+\end{lemma}
+The point is that the constants do not depend on the $b_t$, which may nearly coincide, or nearly satisfy linear relations, at any scales.
+\begin{proof}
+Let $c_d$ be the Taylor coefficients of $\phi$. For a unit vector $\theta$ put $p_d(\theta)=\sum_tv_t(b_t\cdot\theta)^d$ and $M_\theta=\max_{d\in E}|p_d(\theta)|$.
+
+\emph{Step 1: a bound along rays.} There are a complex neighbourhood $\mathcal N$ of $[0,\Lambda]$ and $C$, independent of $\theta$, $v$ and the $b_t$, with
+\begin{equation}\label{ray}
+ |h(\zeta\theta)|\le CM_\theta\qquad(\zeta\in\mathcal N),
+\end{equation}
+where $h(\zeta\theta)$ is defined by analytic continuation. Since $\phi$ is odd and analytic, $\phi(w)=w\Psi(w^2)$ with $\Psi$ analytic near $[0,\infty)$. Put $F_\zeta(r)=\zeta\Psi(\zeta^2r)$, so that $\phi(\zeta\,b_t\cdot\theta)=(b_t\cdot\theta)F_\zeta((b_t\cdot\theta)^2)$. Let $r_1<\dots<r_n$, $n\le m$, be the distinct positive values of $(b_t\cdot\theta)^2$, and let $V_j$ be the sum of $v_t(b_t\cdot\theta)$ over the $t$ belonging to $r_j$. Then $h(\zeta\theta)=\sum_jV_jF_\zeta(r_j)$. If there is no positive value both sides of \eqref{ray} vanish. Let $d_1<\dots<d_n$ be the first $n$ degrees with $c_d\ne0$ and $a_j=(d_j-1)/2$. Let $I_\zeta(r)=\sum_j\kappa_j(\zeta)r^{a_j}$ be the interpolant of $F_\zeta$ at $r_1,\dots,r_n$. It exists and is unique, by the Vandermonde argument in Lemma~\ref{independent}. Then
+\[
+ h(\zeta\theta)=\sum_j\kappa_j(\zeta)\sum_iV_ir_i^{a_j}=\sum_j\kappa_j(\zeta)p_{d_j}(\theta),
+\]
+and it remains to bound $\kappa_j(\zeta)$. Consider the operator $\mathcal T_j=\prod_{i\ne j}(r\partial_r-a_i)$. Since $(r\partial_r-a)f=r^{a+1}\partial_r(r^{-a}f)$, Rolle's theorem shows that each factor reduces the number of distinct zeros of a real function on $[r_1,r_n]$ by at most one. The functions $\operatorname{Re}(F_\zeta-I_\zeta)$ and $\operatorname{Im}(F_\zeta-I_\zeta)$ have $n$ zeros. So there is a point $r_*\in[r_1,r_n]$ at which $\operatorname{Re}\mathcal T_jF_\zeta=\operatorname{Re}\mathcal T_jI_\zeta=\operatorname{Re}\kappa_j\prod_{i\ne j}(a_j-a_i)\,r_*^{a_j}$, and another for the imaginary part. The Taylor series of $\mathcal T_jF_\zeta$ in $r$ contains no power lower than $r^{a_j}$: the only lower powers in $F_\zeta$ with nonzero coefficients are the $r^{a_i}$ with $i<j$, and $\mathcal T_j$ removes them. Therefore $r^{-a_j}\mathcal T_jF_\zeta(r)$ is bounded for $0<r\le C_0^2$, uniformly for $\zeta\in\mathcal N$, and so is $\kappa_j(\zeta)$. No distance between the $r_i$ enters.
+
+\emph{Step 2: rays.} If $M_\theta>0$, the function $G(\zeta)=h(\zeta\theta)/M_\theta$ is analytic on $\mathcal N$ and bounded by $C$, and one of its Taylor coefficients at zero, $c_dp_d(\theta)/M_\theta$ with $d\in E$, has modulus at least $\min_{E}|c_d|$. The set of all analytic functions with these properties is compact for locally uniform convergence and does not contain zero. So there are $D$ and $c>0$ with $\max_{j\le D}|G^{(j)}(s)|\ge c$ for all $s\in[0,\Lambda]$ and all these $G$; otherwise a limit function would vanish to infinite order at a point. Since the derivatives are uniformly bounded, $[0,\Lambda]$ splits into a bounded number of intervals on each of which one fixed derivative of order at most $D$ has modulus at least $c/2$. On such an interval the set where $|G|\le s$ has length at most $Cs^{1/D}$, by the mean value theorem for divided differences. Altogether
+\[
+ |\{s'\in[0,\Lambda]:|h(s'\theta)|\le sM_\theta\}|\le Cs^{1/D}\qquad(0<s<1).
+\]
+
+\emph{Step 3: directions.} Let $d\in E$ attain $M$. The polynomial $p_d(y)=\langle\sum_tv_tb_t^{\otimes d},y^{\otimes d}\rangle$ satisfies $\max_{|y|=1}|p_d|\ge cM$, since both sides are norms on symmetric tensors. On $\{1\le|y|\le2\}$, integrate along lines parallel to a maximising direction: there $p_d$ is a polynomial of degree $d$ in one variable with leading coefficient at least $cM$, and the set where $|p_d|\le CsM$ has length at most $C's^{1/d}$. By homogeneity the set of unit vectors $\theta$ with $M_\theta\le sM$ has measure at most $Cs^{1/d}$.
+
+\emph{Step 4.} Take $s=\sqrt u$. The directions with $M_\theta\le\sqrt u\,M$ have probability at most $Cu^{1/(2d)}$. For the others, $|h(Z)|\le uM$ implies $|h(Z)|\le\sqrt u\,M_\theta$ with $\theta=Z/|Z|$, and the density of $|Z|$ is bounded on $[0,\Lambda]$, so Step 2 gives $Cu^{1/(2D)}$.
+\end{proof}
+
+\subsection{A rough estimate for all orbits at once}\label{sec:rough}
+We return to the original system with all $k$ phases, without passing to a signed period. Let $P_0$ be the unsigned cyclic shift on $\R^k$, $x_i=(x_{i,0},\dots,x_{i,k-1})$, and for integers $l\ge0$
+\[
+ \overline Q=\frac{g^2}N\sum_jP_0\phi(x_j)\phi(x_j)^TP_0^T,\qquad \overline Q_l=\overline Q+e^{-2l}I .
+\]
+Let $d_*\ge k$ be an odd degree with $c_{d_*}\ne0$.
+
+\begin{proposition}\label{rough}
+Let $\gamma>0$. For large $N$, except with probability $e^{-cN^2}$, the following hold for every orbit $x$ of period $k$ (that is, $F^k(x_0)=x_0$; smaller periods are included) of a network with $\norm J\le L$, and every integer $l\ge N$:
+\begin{align}
+ \overline Q_l&\succeq e^{-\gamma l}\,P_0\,\overline Q_l^{\,\circ d}\,P_0^T&&(d=1\text{ and }d=d_*),\label{r1}\\
+ \frac1N\sum_j|v\cdot\phi(x_j)|^2+e^{-2l}&\ge e^{-\gamma l}\,v^T\overline Q_lv&&(v=e_t\text{ and }v=e_t\pm e_s,\ s\ne t).\label{r2}
+\end{align}
+\end{proposition}
+\begin{proof}
+Fix $l$ and put $r=e^{-l}$.
+
+\emph{From orbits to approximate orbits.} Let $x$ be an orbit for which \eqref{r1} or \eqref{r2} fails, and let $y$ range over the ball of radius $r\sqrt N$ about $x$ in $\R^{kN}$. The residual $y_i-\sum_jJ_{ij}P_0\phi(y_j)$ has norm at most $Cr\sqrt N$. The matrix $\overline Q_l(y)$ is the Gram matrix of the rows of $gN^{-1/2}[P_0\phi(y_j)]_j$ augmented by $rI$. Since $\phi$ is Lipschitz, the first part changes by $O(r)$ in norm along the ball, so the forms $\overline Q_l(y)$ are all comparable up to constant factors. By the tensor representation \eqref{had} so are their entrywise powers. Hence on the whole ball \eqref{r1} or \eqref{r2} fails with a loss of constant factors, and $N^{-1}Y^TY\preceq C\overline Q_l(y)$, which follows from \eqref{feas} at $x$. Let $\mathcal Z$ be the deterministic set of all points $y\in\R^{kN}$ with the last property at which the inequality fails with these constants.
+
+\emph{Probability of a small residual.} For fixed $y$ the residual is Gaussian, with independent rows of covariance $\overline Q(y)$. Add independent $N(0,r^2I)$ noise. The density at zero of the sum is at most $C^N\det(\overline Q_l(y))^{-N/2}$, and at least $(c/r)^{kN}$ times the probability that the residual has norm at most $Cr\sqrt N$. The ball of radius $r\sqrt N$ has volume at least $(cr)^{kN}$. So the probability that a bad orbit exists is at most
+\[
+ (cr)^{-kN}\int_{\mathcal Z}\P(|\text{residual at }y|\le Cr\sqrt N)\,dy\le C^N\int_{\mathcal Z}\det(\overline Q_l(y))^{-N/2}dy .
+\]
+The powers of $r$ cancel.
+
+\emph{Cells.} The matrices $\overline Q_l(y)$ satisfy $r^2I\preceq\overline Q_l\preceq CI$. Cover them by $e^{Cl}$ cells, on each of which $\overline Q_l$ is comparable with a fixed matrix $\beta\beta^T$ up to a factor two. On $\mathcal Z$ the exponent $\sum_iy_i^T(\beta\beta^T)^{-1}y_i$ is at most $CN$, so inserting the Gaussian exponential costs $C^N$, and one cell contributes at most $C^N$ times the probability of $\mathcal Z$ under the law in which $y_i=\beta Z_i$ with independent standard normal $Z_i\in\R^k$.
+
+\emph{Cost of a failure.} Suppose \eqref{r1} fails at $y\in\mathcal Z$ in this cell. There is a unit vector $w$ such that $v=P_0^Tw$ satisfies, with $b_t$ the rows of $\beta$,
+\[
+ \frac{g^2}N\sum_j|v\cdot\phi(y_j)|^2+r^2\le Ce^{-\gamma l}M_d^2,\qquad M_d=\Bigl\|\sum_tv_tb_t^{\otimes d}\Bigr\| .
+\]
+In particular $M_d\ge ce^{\gamma l/2}r$. Moving $v$ by $r^3$ changes neither side by more than a constant factor, if $\gamma\le1$, so $v$ may be taken from a net of $e^{Cl}$ points. Since $y\in\mathcal Z$, $N^{-1}\sum_j|Z_j|^2\le C$, so by Markov's inequality all but $N/4$ sites have $|Z_j|\le\Lambda$, for a large constant $\Lambda$; and by the last display all but $N/4$ sites have $|v\cdot\phi(\beta Z_j)|\le C'e^{-\gamma l/2}M_d$. So at least half of the sites have both properties. Apply Lemma~\ref{sublevel} in dimension $k$ with $E\ni1,d_*$, noting $M\ge M_d$. By independence the probability is at most $2^N(Ce^{-\beta'\gamma l/2})^{N/2}$ with $\beta'>0$ the exponent of that lemma. If \eqref{r2} fails, the same argument applies with $d=1$ and the given $v$, starting from the left side of \eqref{r2} in place of the last display. The total bound is
+\[
+ C^N\,e^{Cl}\,e^{-c\gamma lN},
+\]
+which is at most $e^{-c\gamma lN/2}$ for $l\ge N$ and $N$ large. Sum over $l\ge N$.
+\end{proof}
+
+The event in Proposition~\ref{rough} is an event for the sampled matrix. It will never be conditioned on. In counts we use only its deterministic consequences, as restrictions on the points counted.
+
+\subsection{Nearly singular covariance means nearly equal phases}\label{sec:near}
+Return to the representatives $x_0,\dots,x_{m-1}$ of a signed period, with $U$ as in Section~\ref{sec:lift} and $Q$ as in \eqref{Q}, and let $Q_l=Q+e^{-2l}I$. Suppose \eqref{r1} holds for the full orbit. Restrict it to the phases $0,\dots,m-1$ of the destination. The source phases that occur are, up to sign, $x_{0},\dots,x_{m-1}$ in a different order, so by oddness of $\phi$ and of $d$
+\begin{equation}\label{r3}
+ Q_l\succeq e^{-\gamma l}\,U Q_l\had d U^T,\qquad d\in\{1,d_*\},\ l\ge N .
+\end{equation}
+
+\begin{lemma}\label{nearlemma}
+There are constants $c_*,C>0$ and $\gamma_0>0$ with the following property. Let $0<\gamma\le\gamma_0$ and $l\ge N$, let $x$ be feasible and satisfy \eqref{r3} for this $l$. Then there is a matrix $H$ which commutes with $U$ and satisfies
+\begin{equation}\label{Hcomp}
+ C^{-1}e^{-C\gamma l}H\preceq Q_l\preceq Ce^{C\gamma l}H .
+\end{equation}
+If moreover $\lmin(Q)\le e^{-l}$, then for some $W=\pm U^h\neq I$
+\begin{equation}\label{close}
+ \tr\bigl((I-W)Q(I-W)^T\bigr)\le Ce^{-c_*l},\qquad \frac1N\sum_i|x_i-Wx_i|^2\le Ce^{-c_*l}.
+\end{equation}
+The constants $c_*,C$ do not depend on $\gamma\le\gamma_0$, on $N$ or on $l$.
+\end{lemma}
+\begin{proof}
+Only the inequality \eqref{r3} with $d=1$ is iterated. It gives $Q_l\succeq e^{-j\gamma l}U^jQ_lU^{-j}$ for all $j\ge0$. Because $U^{2m}=I$, the one-sided inequality becomes two-sided: replacing $j$ by $2m-j$ and conjugating, $U^jQ_lU^{-j}\succeq e^{-2m\gamma l}Q_l$. So $H=(2m)^{-1}\sum_{j<2m}U^jQ_lU^{-j}$, which commutes with $U$, satisfies \eqref{Hcomp}.
+
+Next, \eqref{r3} with $d=d_*$, \eqref{Hcomp} and the monotonicity of entrywise powers give
+\begin{equation}\label{Hpower}
+ H\succeq ce^{-C\gamma l}H\had{d_*},
+\end{equation}
+where we used that $H\had{d_*}$ also commutes with the signed permutation $U$. Write $H=(h_s\cdot h_t)_{s,t}$ with $h_t\in\R^m$. Since $UHU^T=H$, all $|h_t|$ are equal, to $\varrho$ say. If $m=1$, then $H=\varrho^2$ and $\varrho^2\le Ce^{-(1-C\gamma)l}$ when $\lmin(Q)\le e^{-l}$; this is the first of the two cases below, with $W=-I$. Let $m\ge2$, and let $\Delta$ be the least distance between two of the unit vectors $\pm h_t/\varrho$ with different $t$. We claim that
+\begin{equation}\label{tensor}
+ \lmin(H\had{d_*})\ge c\,\varrho^{2d_*}\Delta^{2(m-1)} .
+\end{equation}
+Put $u_t=h_t/\varrho$ and let $v$ be a unit vector with $|v_s|\geq m^{-1/2}$. For each $t\ne s$ there is a unit vector orthogonal to $u_t$ whose inner product with $u_s$ is at least $\Delta/\sqrt2$. Contract $\sum_tv_tu_t^{\otimes d_*}$ with the tensor product of these $m-1$ vectors and of $d_*-(m-1)\ge0$ copies of $u_s$. Every term with $t\ne s$ vanishes and the result has modulus at least $m^{-1/2}(\Delta/\sqrt2)^{m-1}$. By \eqref{had} this proves \eqref{tensor}.
+
+Now let $\lmin(Q)\le e^{-l}$. By \eqref{Hcomp}, $\lmin(H)\le Ce^{-(1-C\gamma)l}$, and by \eqref{Hpower} and \eqref{tensor}
+\[
+ \varrho^{2d_*}\Delta^{2(m-1)}\le Ce^{-(1-C\gamma)l}.
+\]
+So if $\gamma$ is small, either $\varrho^2\le Ce^{-2c_*l}$ or $\Delta^2\leq Ce^{-2c_*l}$, with a fixed $c_*>0$. In the first case let $W=-I$; then $(I-W)H(I-W)^T=4H$ has trace $4m\varrho^2$. In the second case $|h_{t+h}\mp h_t|^2\le C\Delta^2$ for some $t$ and $1\le h\le m-1$, and by invariance under $U$ the same holds for all $t$ with signed indices. So $\tr((I-W)H(I-W)^T)\le C\Delta^2$ for a suitable $W=\pm U^h$. Return to $Q_l\succeq Q$ by \eqref{Hcomp}, reducing $c_*$ and $\gamma_0$, and use \eqref{feas} for the second part of \eqref{close}.
+\end{proof}
+
+\subsection{Extremely thin solutions}\label{sec:extreme}
+The matrices $W$ commute with the equations \eqref{cyc}: if $x$ solves them, so does $Wx$. For a primitive solution $Wx\ne x$. Thus \eqref{close} produces a \emph{second exact solution} very near the first.
+
+\begin{lemma}\label{second}
+Let $x\neq x'$ solve \eqref{cyc} for a matrix with $\norm J\le L$, let $A$ be the derivative \eqref{Acyc} at $x$, and suppose $N^{-1}|x-x'|^2\le e^{-l}$ with $l\ge N$. Then $\smin(I-A)\le N^Ce^{-cl}$ and $|\det(I-A)|\le C^NN^Ce^{-cl}$.
+\end{lemma}
+\begin{proof}
+All coordinates are bounded by $C\sqrt N$. By \eqref{A1}, $|\phi(s)-\phi(s')-\phi'(s)(s-s')|\le N^C|s-s'|^{1+\alpha}$ for such $s,s'$ with $|s-s'|\le1$. Subtracting the two equations gives $|(I-A)(x-x')|\le N^C|x-x'|^{1+\alpha}$. Divide by $|x-x'|$. The other singular values of $I-A$ are bounded.
+\end{proof}
+
+\begin{proposition}\label{nothin}
+Fix an integer $B\ge2$. For large $N$, except with probability $e^{-cN}$, a network has $\norm J\le L$ and no primitive solution of \eqref{cyc} with $\lmin(Q)\le e^{-N^B}$, for any $k\le K$ and any signed period $(m,\sigma)$.
+\end{proposition}
+\begin{proof}
+\emph{Order of the constants.} The constant $c_*$ of Lemma~\ref{nearlemma} and the constant $c_2=c\,c_*$ obtained by inserting \eqref{close} in Lemma~\ref{second} do not depend on $\gamma$. We now fix $\gamma$ so small that $C\gamma<c_2/2$ for the constants $C$ below, and then take $N$ large. We discard the events $\{\norm J>L\}$ and the exceptional event of Proposition~\ref{rough}.
+
+\emph{Singular $Q$.} If $\lmin(Q)=0$, then \eqref{close} holds for every $l\ge N$, with $W$ depending on $l$. One $W\ne I$ occurs for infinitely many $l$, so $Wx=x$, and $x$ is not primitive.
+
+\emph{Positive $Q$.} Let $e^{-l-1}<\lmin(Q)\le e^{-l}$ with $l\ge N^B$. By \eqref{close} we can apply Lemma~\ref{second} with $\lfloor c_*l/2\rfloor\ge N$ in place of $l$. So every primitive solution in this range that satisfies \eqref{r3} has
+\begin{equation}\label{tinydet}
+ |\det(I-A)|\le C^NN^Ce^{-c_2l}.
+\end{equation}
+We apply Lemma~\ref{kacrice} to the points $x$ in this range with $Q\succ0$ which are feasible and satisfy \eqref{r3}, with the mark $\norm J\le L$ and \eqref{tinydet}. The matrix $Q_l$ is comparable to $Q$ here. \emph{The cells are now few}: $H$ in \eqref{Hcomp} commutes with $U$, whose eigenvalues are the $m$ distinct roots of $\zeta^m=\sigma$, so $H$ is diagonal in a \emph{fixed} unitary basis, and its eigenvalues lie between $ce^{-3l}$ and $C$. Hence $(Cl)^m$ fixed matrices suffice to approximate $H$ up to a factor two. Replace $H$ by such a representative. Then the matrix $H^{-1/2}QH^{-1/2}$ has eigenvalues between $ce^{-C\gamma l}$ and $Ce^{C\gamma l}$ and is determined up to a factor two by $e^{C\gamma l}$ cells. On each cell choose $\hat Q$ with $Q\preceq\hat Q\preceq CQ$. Then the density of $N(0,Q)$ is at most $C$ times that of $N(0,\hat Q)$ at every point, and the integral in \eqref{KR} over one cell is at most $C^N\cdot C^NN^Ce^{-c_2l}$. The expected number of such solutions is at most
+\[
+ \sum_{l\ge N^B}(Cl)^me^{C\gamma l}\,C^NN^Ce^{-c_2l}\le e^{-cN^B}.\qedhere
+\]
+\end{proof}
+
+\subsection{The remaining range}\label{sec:window}
+\begin{proof}[Proof of Proposition~\ref{count2}]
+Fix $k$ and a signed period $(m,\sigma)$, and $B=2$. By \eqref{index} and Proposition~\ref{nothin} it suffices to bound the expected number of feasible solutions of \eqref{cyc} with $\lmin(Q)\ge e^{-N^2}$, $\norm J\le L$, and small index $\delta$ of the derivative $A$, for some $\delta>0$. Indeed, if $DF^k(x_0)$ has at most $(\delta/k)N$ eigenvalues of modulus $>1+\delta/k$, then $A$ has small index $\delta$; the final threshold is the smallest of the finitely many values $\delta/k$. Lemma~\ref{kacrice} applies. For the points $x$ in question let $M_0\ge1$ be the least number with
+\[
+ UQ\had dU^T\preceq M_0Q,\qquad d\in\{1,d_*\},
+\]
+so $M_0\le Ce^{N^2}$, and let $e^j\le M_0<e^{j+1}$ with an integer $j\ge0$.
+
+\emph{Cells.} As in Lemma~\ref{nearlemma}, iteration of the inequality with $d=1$ shows that $Q$ is comparable with a matrix commuting with $U$ up to a factor $Ce^{Cj}$. For $0<\tau<1$ there are therefore at most $C_\tau N^{C}e^{Cj}$ cells, on each of which $Q\preceq\hat Q\preceq(1+\tau)Q$ with a fixed matrix $\hat Q$. On a cell, $\prod_iN(0,Q)(x_i)\le(1+\tau)^{mN/2}\prod_iN(0,\hat Q)(x_i)$.
+
+\emph{Large $j$.} We bound the probability $\hat\P$ of a cell when $x_i=\hat Q^{1/2}Z_i$ with independent standard normal $Z_i$. Let $j\ge1$. Then $M_0>1$, and since $M_0$ is the least possible number, there are $d\in\{1,d_*\}$ and a unit vector $w$ such that $v=U^T\hat Q^{-1/2}w$ satisfies $v^TQ\had dv\ge ce^j$. Let $b_t$ be the rows of $\hat Q^{1/2}$. The linear map $w\mapsto\sum_tv_tb_t^{\otimes d}$ has norm at most $Ce^{j/2}$, by the upper bound on $M_0$, and at this $w$ it has norm at least $ce^{j/2}$. So the lower bound persists, with another constant, at a point of a fixed finite net of the unit sphere. On the other hand, for \emph{every} unit $w$, by \eqref{Q},
+\[
+ \frac{g^2}N\sum_i|v\cdot\phi(x_i)|^2=w^T\hat Q^{-1/2}Q\hat Q^{-1/2}w\le1 .
+\]
+Feasibility gives $N^{-1}\sum|Z_i|^2\le C$. So at least half of the sites have $|Z_i|\le\Lambda$ and $|v\cdot\phi(\hat Q^{1/2}Z_i)|\le Ce^{-j/2}M$ with $M$ as in Lemma~\ref{sublevel}, and that lemma gives $\hat\P\le C^Ne^{-cjN}$. Since the determinant is at most $C^N$, the cells with $j\ge j_0$ contribute at most $\sum_{j\ge j_0}C_\tau N^Ce^{Cj}C^Ne^{-cjN}\le e^{-N}$, if $j_0$ is a large constant.
+
+\emph{Bounded $j$.} For $j<j_0$ there are at most $C_\tau N^C$ cells. Some of them contain nearly singular matrices $Q$; these are not excluded by the choice of cells, but by Lemma~\ref{typ2}, as follows. There are $\theta,\delta_0,c_1>0$ such that for large $N$ and every feasible $x$ with $Q\succ0$ for which the empirical law of $Q^{-1/2}x_i$ has $W_2$-distance at most $\theta$ from $N(0,I_m)$, the conditional probability that $\norm J\le L$ and $A$ has small index $\delta_0$ is at most $e^{-c_1N}$. If not, letting $\theta,\delta_0,c_1\to0$ we would obtain a typical sequence contradicting Proposition~\ref{saving2}. The other points are atypical. For them the empirical law of $\hat Q^{-1/2}x_i$ has distance at least $\theta/2$ from $N(0,I_m)$ if $\tau$ is small: $\hat Q^{-1/2}Q^{1/2}$ is an orthogonal matrix times a matrix within $C\tau$ of the identity, by polar decomposition, and $N(0,I_m)$ is invariant under orthogonal maps. By \eqref{sanov} they have $\hat\P$-probability at most $e^{-c_2N}$. Now argue as in Proposition~\ref{count1}. With $c_3=\min(c_1,c_2)$ and $\kappa=c_3/4$, Lemma~\ref{smallindex} gives $\delta\le\delta_0$ such that \eqref{weight} holds for $I-A$ on the event of small index. One cell contributes at most $(1+\tau)^{mN/2}\cdot3e^{-3c_3N/4}\le e^{-c_3N/2}$ if $\tau$ is small and $N$ large. The sum over $C_\tau N^C$ cells is at most $e^{-c_3N/3}$. Use Markov's inequality and sum over the finitely many $(m,\sigma)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thmB}}
+\emph{Index.} For $x=0$ and $g>1$, Proposition~\ref{saving1} gives, outside an event of probability $e^{-cN}$, at least $\eps_0N$ eigenvalues of $J=DF(0)$ of modulus greater than $1+\eps_0$. Then $DF^k(0)=J^k$ has as many of modulus greater than $1+\eps_0$. Together with Proposition~\ref{count2} for $k\le K$ this proves (i).
+
+\emph{Basins.} We show that every matrix with property (i) has property (ii). It suffices to fix $k\le K$ and to show that the set of $x$ for which $f^n(x)$ converges to a fixed point of $f=F^k$ is null. Indeed, if the distance from $F^t(x)$ to a cycle tends to zero, then by continuity of $F$, and since the points of the cycle are isolated from one another, the orbit eventually follows the cycle in its cyclic order, so $F^{kn}(x)$ converges, where $k$ is the period.
+
+The map $f$ is real analytic but need not be locally invertible, and this requires an extra argument. Let $\varrho_j$ be the maximal rank of $Df^j(x)$ over $x\in\R^N$. The sequence $\varrho_j$ is nonincreasing, so $\varrho_j=\varrho$ for $j\ge j_0\ge1$. For each $j$ the rank of $Df^j$ is maximal outside a null set, because a nonzero real analytic function has a null zero set. Let $\mathcal G$ be the set of full measure on which the rank is maximal for all $j$.
+
+Let $p$ be a fixed point of $f$, with $E_\pm,\mathcal K,B_p$ from Lemma~\ref{cone}, and let $0\ne e\in E_+$. The vector $Df^{j_0}(p)e$ is a nonzero element of $E_+$, so it is in the interior of $\mathcal K$. By continuity there is a ball $B'_p\subset B_p$ about $p$ such that $Df^{j_0}(y)e$ is in the interior of $\mathcal K$ for $y\in B'_p$. Let $x\in\mathcal G$, $n\ge j_0$ and $f^n(x)\in B_p'$. By the chain rule,
+\[
+ \im Df^{n+j_0}(x)\subseteq\im Df^{j_0}(f^n(x)).
+\]
+The left side has dimension $\varrho$ and the right side at most $\varrho$, so they agree. Hence there is a direction $\omega$ such that $Df^{n+j_0}(x)\omega$ is in the interior of $\mathcal K$. For $x'$ in a small convex neighbourhood $\mathcal N_x$ of $x$, $Df^{n+j_0}(x')\omega$ stays in a small closed ball which is contained in $\mathcal K$ and does not contain zero. For distinct $x',x''\in\mathcal N_x$ with $x'-x''$ parallel to $\omega$, integration along the segment shows that $f^{n+j_0}(x')-f^{n+j_0}(x'')$ is a nonzero multiple of a point of this ball. Since $\mathcal K$ is invariant under multiplication by real numbers, $f^{n+j_0}(x')-f^{n+j_0}(x'')\in\mathcal K\setminus0$. By Lemma~\ref{cone} at most one point of each such segment is mapped into $\mathcal T_p$. By Fubini's theorem $\mathcal N_x\cap(f^{n+j_0})^{-1}(\mathcal T_p)$ is null.
+
+Countably many balls $B'_p$ cover the fixed points of $f$, and for each such ball and each $n$ countably many neighbourhoods $\mathcal N_x$ cover the relevant points. If $f^n(x)$ converges to a fixed point, then for one of the chosen balls $f^j(x)\in B'_p$ for all large $j$, so $f^{n+j_0}(x)\in\mathcal T_p$ for some $n\ge j_0$ with $f^n(x)\in B'_p$. So the set of such $x$ is contained in a countable union of null sets. \qed

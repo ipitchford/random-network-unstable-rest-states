@@ -1,0 +1,40 @@
+\section{Limits of the results}\label{sec:remarks}
+
+\subsection{An attracting cycle of period three}
+Theorem~\ref{thmB} cannot hold for every matrix, or for every matrix outside a set of measure zero. The matrix in the following example is specially chosen; by Theorem~\ref{thmB} such matrices are exponentially rare in the Gaussian model with $g>1$. The example also shows why nearly dependent phases need a separate argument: its three phases satisfy $x_0+x_1+x_2=0$, but no two of them agree up to sign.
+
+\begin{proposition}\label{threecycle}
+Let $\phi=\tanh$ and $N=3n$. There is an invertible $N\times N$ matrix $J$ for which $x\mapsto J\phi(x)$ has an attracting cycle of period three. Every matrix close enough to $J$ has one as well.
+\end{proposition}
+\begin{proof}
+Divide the sites into three groups of $n$. Let $R_0$ be the permutation matrix that shifts the groups cyclically, so $R_0^3=I$. Let $\mathcal V\cong\R^3$ be the space of vectors that are constant on each group, and put
+\[
+ a=\log3,\qquad f=\tanh a=\tfrac45,\qquad \mathsf d=1-f^2=\tfrac9{25},\qquad\alpha=a/f .
+\]
+Let $M$ act on $\mathcal V$, in terms of the three group values, as $\alpha(I-\frac23\mathbf 1\mathbf 1^T)$, and on $\mathcal V^\perp$ as $\frac12I$. Its eigenvalues are $\alpha,\alpha,-\alpha$ and $\frac12$, the last with multiplicity $3(n-1)$, so $J=R_0M$ is invertible. $M$ commutes with $R_0$.
+
+Let $x_0\in\mathcal V$ have group values $(a,-a,0)$ and $x_t=R_0^tx_0$. Then $\phi(x_0)$ has group values $(f,-f,0)$, with sum zero, so $M\phi(x_0)=x_0$ and $J\phi(x_t)=R_0^{t+1}M\phi(x_0)=x_{t+1}$. This is a cycle of period three.
+
+Let $D_t=\diag\phi'(x_t)=R_0^tD_0R_0^{-t}$. Since $M$ commutes with $R_0$ and $R_0^3=I$, $JD_2\,JD_1\,JD_0=(MD_0)^3$. The matrix $D_0$ has group values $(\mathsf d,\mathsf d,1)$ and preserves $\mathcal V$ and $\mathcal V^\perp$. On $\mathcal V^\perp$, $MD_0$ has norm at most $\frac12$. On $\mathcal V$, $(1,-1,0)$ is an eigenvector with eigenvalue $\alpha\mathsf d=0.494\ldots$. On the span of $(1,1,0)$ and $(0,0,1)$ the trace is $\alpha(1-\mathsf d)/3=\frac{4a}{15}$ and the determinant is $-\alpha^2\mathsf d=-\frac{9a^2}{16}$. The two eigenvalues are real, of opposite signs, and of modulus less than one because
+\[
+ \frac{4a}{15}+\frac{9a^2}{16}<1,\qquad a=\log3<1.1 .
+\]
+So the spectral radius of the return derivative is less than one. The cycle persists under small changes of $J$, by the implicit function theorem.
+\end{proof}
+
+The spectral radius of $(MD_0)^3$ is $0.950906527431\ldots$, the cube of $0.983360160660\ldots$. In the Gaussian model a small open neighbourhood of $J$ has positive probability for every $N$ divisible by three and every $g>0$. By Theorem~\ref{thmB} the networks with an attracting cycle of period three have probability at most $e^{-cN}$ when $g>1$ and $N$ is large. In the proof the example is excluded as follows. The matrix $Q$ is a multiple of $3I-\mathbf1\mathbf1^T$, which is singular, while its entrywise cube is not: $\mathbf1$ is an eigenvector of the cube of $3I-\mathbf 1\mathbf 1^T$ with eigenvalue $6$. So \eqref{r1} fails for $d=3$, small fixed $\gamma$ and large $l$. For a matrix near $J$, $Q$ may be nonsingular. If its least eigenvalue is at most $e^{-N^2}$, then \eqref{r1} still fails and the orbit is excluded in the same way, as in Section~\ref{sec:extreme}. Otherwise the orbit falls under the cells of Section~\ref{sec:window}, with large distortion if the least eigenvalue is small. A count that treats only orbits with two nearly equal phases as degenerate would overlook this configuration.
+
+\subsection{The role of the hypotheses}
+\emph{Boundedness} of $\phi$, together with the cutoff $\norm J\le L$, confines all solutions to a ball of radius $C\sqrt N$. \emph{Oddness} makes the empirical mean of the features irrelevant and gives the sign symmetry. The condition on $\phi'$ near zero is used in Theorem~\ref{thmA} for solutions with very small $q$.
+
+\emph{Analyticity} is used in three places: for Lemma~\ref{sublevel}, for the linear independence in Lemma~\ref{independent}, and to pull back the trapped sets of Lemma~\ref{cone} through maps that are not locally invertible. The first use is the essential one for the present proof. Suppose that $\phi(s)=s$ for $|s|\le s_0$. For any $b\ne0$ the function $h(y)=2\phi(b\cdot y)-\phi(2b\cdot y)$ vanishes where $2|b\cdot y|\le s_0$, a set of positive Gaussian measure, although the cubic tensor $2b^{\otimes3}-(2b)^{\otimes3}$ is not zero. So a bound like that of Lemma~\ref{sublevel}, on the scale of that tensor, is false. The cost of a near dependence would then not grow with its depth, and the count of cells in Section~\ref{sec:thin} would fail. Whether Theorem~\ref{thmB} needs analyticity is left open.
+
+\subsection{Changes of the model}
+\emph{Non-Gaussian weights.} The proof uses the exact density of $J\phi(x)$ and the exact conditional law. It gives one simple extension. Suppose the law of $J$ is replaced by one whose relative entropy with respect to the Gaussian law is $o(N)$. Then the conclusions of the three theorems hold \emph{with probability tending to one}: by convexity, an event of Gaussian probability at most $e^{-cN}$ has probability at most $(o(N)+\log2)/(cN)$ under the new law. An exponential rate is not preserved in general.
+
+Matching the variances is not sufficient. Let the entries be independent, equal to $0$ with probability $1-\mathsf p/N$ and to each of $\pm g/\sqrt{\mathsf p}$ with probability $\mathsf p/(2N)$, where $0<\mathsf p<\frac12$. The variances are $g^2/N$. The expected number of directed simple cycles in the graph of nonzero entries, loops included, is
+\[
+ \sum_{l=1}^N\frac{N(N-1)\cdots(N-l+1)}l\Bigl(\frac{\mathsf p}N\Bigr)^l\le\sum_{l\ge1}\frac{\mathsf p^l}l=-\log(1-\mathsf p)<\log2 .
+\] So with probability at least $1-\log2$ there is none. Then, for every $g$, the units can be ordered such that each receives input only from earlier ones, every orbit of the map reaches $0$ after at most $N$ steps, and every solution of the flow tends to $0$.
+
+\emph{Input.} For $\phi=\tanh$ consider $x\mapsto J\phi(x)+b$ with $b=N(1,\dots,1)$. If $\norm J\le L$, the image lies in the ball of radius $L\sqrt N$ about $b$. On this ball $\norm{JD}\le L\sup_{s\ge N-L\sqrt N}\phi'(s)<1$ for large $N$, so the map contracts the ball and has an attracting rest state there, which is also attracting for $\dot x=-x+J\phi(x)+b$. A strong constant input can therefore silence the instability. The theorems do not address inputs of moderate size.

@@ -1,0 +1,33 @@
+\section{Numerical illustration}\label{sec:num}
+This section illustrates the index statement at moderate $N$. It is not used in the proofs, and it cannot test a statement about all solutions of a random network.
+
+Solutions with $g>1$ can be \emph{planted}: choose the phases $x_t$ first and then draw $J$ from the Gaussian law conditioned on $J\phi(x_t)=x_{t+1}$, as in \eqref{VC}. This reproduces the conditional law in the counting formula without the weight given by the determinant. For $\phi=\tanh$ and $g=1.8$ the coordinates were drawn from $N(0,q_*)$, with $q_*\simeq1.5282$ the positive solution of $q=g^2\E\phi(X)^2$. In the case ``near repeats'' the second and third phases are the first plus independent perturbations of relative size $10^{-4}$. The two-type network has $\phi(s)=\operatorname{erf}(\sqrt\pi s/2)$, type fractions $0.4$ and $0.6$, and gains $g_{12}=2.7$, $g_{21}=2.5$ and $g_{11}=g_{22}=0$. It uses the same coordinate variance, which is then only a test value. An \emph{expanding mode} is an eigenvalue of the derivative with real part greater than one (rest states) or of the return derivative with modulus greater than one (cycles).
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+& \multicolumn{4}{c}{fewest modes in 3 draws} & \multicolumn{2}{c}{$N=800$, mean}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+planted solution & $N=80$ & 200 & 400 & 800 & predicted & observed\\
+\midrule
+rest state & 1 & 0 & 6 & 11 & 1.137 & 1.130\\
+cycle $x,-x$ & 6 & 20 & 32 & 86 & 1.132 & 1.163\\
+cycle of period three & 7 & 22 & 49 & 88 & 1.128 & 1.142\\
+period three, near repeats & 7 & 13 & 40 & 79 & 1.126 & 1.146\\
+rest state, two types & 0 & 3 & 7 & 11 & 1.165 & 1.163\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of expanding modes at planted solutions. ``Predicted'' is the diagnostic \eqref{diag}. ``Observed'' is the largest real part, or for cycles the spectral radius of the return derivative to the power $1/k$.}
+\label{tab}
+\end{table}
+
+The column ``predicted'' is a rough guide to the radius of the bulk of the spectrum, per step. It is computed from the sample as
+\begin{equation}\label{diag}
+ \rho(M_{k-1}\cdots M_0)^{1/(2k)},\qquad(M_t)_{ab}=\frac{g_{ab}^2}N\sum_{i\in b}\phi'(x_{i,t})^2 ,
+\end{equation}
+where $i\in b$ means that unit $i$ has type $b$. For one type and a rest state it is close to $\sqrt r$. No theorem about the edge of the spectrum is proved here.
+
+The observed counts generally increased with the size of the network. Two of the sixty samples, both of them rest states, had no expanding mode, and so were linearly stable for the flow: one with two types at $N=80$ (largest real part $0.957$) and one with one type at $N=200$ (largest real part $0.99986$). Both are unstable for the map: the first has $4$ eigenvalues of modulus greater than one, the largest of modulus $1.012$, and the second has $23$, the largest of modulus $1.112$. The theorems concern large $N$, and with a margin of this size a few hundred units are not yet large.
+
+As a second illustration, the map was iterated $600$ times from random starting points with unconditioned matrices, three for each of the sizes in the table. A run passed the \emph{recurrence test} if for some lag from $1$ to $6$ the last seven states differed from the states that many steps earlier by less than $10^{-8}$ (root mean square). With $g=0.8$ all twelve runs passed, and their last states were zero to that accuracy; with $g=1.5$ none of the twelve passed. A finite run cannot show that an orbit converges. The attracting cycle of Proposition~\ref{threecycle} was also iterated numerically for $N=60$, with and without a random perturbation of size $10^{-3}$, and the spectral radius of its return derivative was $0.951$ in both cases. The programs \texttt{checks.py} and \texttt{threecycle.py}, with the recorded results and a script that runs both, accompany the paper, in one archive: \href{https://doi.org/10.5281/zenodo.25744030}{doi:10.5281/zenodo.25744030}, also at \url{https://github.com/ipitchford/random-network-unstable-rest-states}.

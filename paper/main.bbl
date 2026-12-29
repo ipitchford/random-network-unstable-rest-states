@@ -1,0 +1,120 @@
+\begin{thebibliography}{10}
+
+\bibitem{Aljadeff}
+Johnatan Aljadeff, Merav Stern, and Tatyana Sharpee.
+\newblock Transition to chaos in random networks with cell-type-specific
+  connectivity.
+\newblock {\em Physical Review Letters}, 114:088101, 2015.
+\newblock arXiv:1407.2297.
+\newblock \href {https://doi.org/10.1103/PhysRevLett.114.088101}
+  {\path{doi:10.1103/PhysRevLett.114.088101}}.
+
+\bibitem{BAFK}
+G\'erard {Ben Arous}, Yan~V. Fyodorov, and Boris~A. Khoruzhenko.
+\newblock Counting equilibria of large complex systems by instability index.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  118:e2023719118, 2021.
+\newblock arXiv:2008.00690.
+\newblock \href {https://doi.org/10.1073/pnas.2023719118}
+  {\path{doi:10.1073/pnas.2023719118}}.
+
+\bibitem{Chatziafratis}
+Vaggos Chatziafratis, Ioannis Panageas, Clayton Sanford, and Stelios~Andrew
+  Stavroulakis.
+\newblock On scrambling phenomena for randomly initialized recurrent networks.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+\newblock arXiv:2210.05212.
+
+\bibitem{LV}
+Pablo {Dom\'inguez Garc\'ia de Viedma}.
+\newblock A phase transition for uninvadable equilibria in {Gaussian}
+  {Lotka--Volterra} systems.
+\newblock Zenodo, version 1.0, preprint, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25481566}
+  {\path{doi:10.5281/zenodo.25481566}}.
+
+\bibitem{Fournier}
+Samantha~J. Fournier, Alessandro Pacco, Valentina Ros, and Pierfrancesco
+  Urbani.
+\newblock Nonreciprocal interactions and high-dimensional chaos: comparing
+  dynamics and statistics of equilibria in a solvable class of models.
+\newblock {\em Physical Review E}, 113:044139, 2026.
+\newblock arXiv:2503.20908.
+\newblock \href {https://doi.org/10.1103/62sm-m7lw}
+  {\path{doi:10.1103/62sm-m7lw}}.
+
+\bibitem{FK}
+Yan~V. Fyodorov and Boris~A. Khoruzhenko.
+\newblock Nonlinear analogue of the {May--Wigner} instability transition.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  113:6827--6832, 2016.
+\newblock arXiv:1509.05737.
+\newblock \href {https://doi.org/10.1073/pnas.1601136113}
+  {\path{doi:10.1073/pnas.1601136113}}.
+
+\bibitem{Garcia}
+Xavier Garcia.
+\newblock On the number of equilibria with a given number of unstable
+  directions.
+\newblock Preprint, 2017.
+\newblock arXiv:1709.04021.
+
+\bibitem{IpsenForrester}
+J.~R. Ipsen and P.~J. Forrester.
+\newblock {Kac--Rice} fixed point analysis for single- and multi-layered
+  complex systems.
+\newblock {\em Journal of Physics A: Mathematical and Theoretical}, 51:474003,
+  2018.
+\newblock arXiv:1807.05790.
+\newblock \href {https://doi.org/10.1088/1751-8121/aae76d}
+  {\path{doi:10.1088/1751-8121/aae76d}}.
+
+\bibitem{Kivimae}
+Pax Kivimae.
+\newblock Concentration of equilibria and relative instability in disordered
+  non-relaxational dynamics.
+\newblock {\em Communications in Mathematical Physics}, 405:289, 2024.
+\newblock arXiv:2212.11452.
+\newblock \href {https://doi.org/10.1007/s00220-024-05158-5}
+  {\path{doi:10.1007/s00220-024-05158-5}}.
+
+\bibitem{SCS}
+H.~Sompolinsky, A.~Crisanti, and H.~J. Sommers.
+\newblock Chaos in random neural networks.
+\newblock {\em Physical Review Letters}, 61:259--262, 1988.
+\newblock \href {https://doi.org/10.1103/PhysRevLett.61.259}
+  {\path{doi:10.1103/PhysRevLett.61.259}}.
+
+\bibitem{Stubenrauch}
+Jakob Stubenrauch, Christian Keup, Anno~C. Kurth, Moritz Helias, and Alexander
+  van Meegen.
+\newblock Fixed point geometry in chaotic neural networks.
+\newblock {\em Physical Review Research}, 7:023203, 2025.
+\newblock arXiv:2210.07877.
+\newblock \href {https://doi.org/10.1103/PhysRevResearch.7.023203}
+  {\path{doi:10.1103/PhysRevResearch.7.023203}}.
+
+\bibitem{Takeuchi}
+Shuta Takeuchi, Takashi Takahashi, and Yoshiyuki Kabashima.
+\newblock Counting fixed points in partially symmetric randomly coupled
+  dynamics: a replica approach.
+\newblock Preprint, 2026.
+\newblock arXiv:2612.36818.
+
+\bibitem{WainribTouboul}
+Gilles Wainrib and Jonathan Touboul.
+\newblock Topological and dynamical complexity of random neural networks.
+\newblock {\em Physical Review Letters}, 110:118101, 2013.
+\newblock arXiv:1210.5082.
+\newblock \href {https://doi.org/10.1103/PhysRevLett.110.118101}
+  {\path{doi:10.1103/PhysRevLett.110.118101}}.
+
+\bibitem{Yang}
+Xiaoyu Yang, Giancarlo {La Camera}, and Gianluigi Mongillo.
+\newblock On the relationship between equilibria and dynamics in large, random
+  neuronal networks.
+\newblock Preprint, 2026.
+\newblock arXiv:2510.19091, version 2.
+
+\end{thebibliography}

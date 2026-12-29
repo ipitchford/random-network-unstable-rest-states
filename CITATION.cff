@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable"
+abstract: "Unrefereed research candidate. Question: Can a large, randomly wired network of cells ever come to rest, or fall into a short repeating rhythm? If the connections are strong enough, almost never. The paper proves this for the standard model with independent centred Gaussian weights. Results: The network has N units, weights with variance g^2/N, and a response that is odd, bounded and nondecreasing, with slope one at zero, such as tanh. For g > 1 and N large, outside an event of probability at most exp(-cN): (A) every rest state is unstable in at least a fixed fraction of all directions, and the starting points from which the continuous-time network comes to rest have volume zero. (B) For a real analytic response, the same is true of every cycle of period at most K of the network that is updated in discrete steps, for each fixed K. (C) Both statements extend to finitely many cell types when the spectral radius of the type-to-type variance matrix exceeds one. The statements hold for all solutions of one network at once. Method: A written proof; no part of it uses a computer. It counts solutions with few unstable directions. The method of counting is adapted from Pablo Dominguez Garcia de Viedma, doi:10.5281/zenodo.25481566. New difficulties are that a cycle uses the same weights at every step and that its phases may be nearly dependent. Scope: Not claimed: chaos; anything about cycles whose length grows with N, about rhythms of the continuous-time network, or about real brains; convergence to rest below the threshold; values of the constants. That the rest states are unstable is not a new prediction: Stubenrauch, Keup, Kurth, Helias and van Meegen (2025) and others had concluded it by methods of theoretical physics. Assurance: AI-assisted. AI-assisted adversarial reviewers checked the proof before the paper was written and then a draft of the paper. They found no gap that needs a new idea. The referee of the paper recommended minor revision, and all the required changes were made. A second reader with no part in the work then checked the revised paper, in particular the rewritten Section 6 and every passage changed since the first report. The proofs held, and the changes of wording that this reader asked for were made. No human specialist has checked the work. Not peer reviewed; not formally verified. Files: One ZIP file holds the paper with its source, two programs that illustrate the statements numerically, their output and the documentation. The programs are not part of the proof. The separate PDF is the paper alone. Author and licence: Author: Anonymous. Everything in the package, the programs included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25744030"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25744030"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25744029"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/random-network-unstable-rest-states"
+url: "https://evidencepress.org/releases/random-network-unstable-rest-states/"
+license: CC0-1.0
+keywords:
+  - "random neural networks"
+  - "recurrent neural networks"
+  - "random matrices"
+  - "equilibria"
+  - "fixed points"
+  - "periodic orbits"
+  - "instability"
+  - "Kac-Rice formula"
+  - "random dynamical systems"
+  - "cell types"
+  - "mathematical neuroscience"
+  - "complex systems"
+preferred-citation:
+  type: article
+  title: "With high probability, every rest state and every short discrete-time cycle of a large random network above threshold is unstable"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25744030"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed; not peer reviewed"
